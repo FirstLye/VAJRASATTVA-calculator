@@ -38,6 +38,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 <header><h1 id="day">今天</h1><span class="soft" id="stat" role="status">读取中…</span></header>
 <p id="loc" class="soft" style="background:var(--card);border-radius:12px;padding:10px 14px;margin-top:12px" hidden></p>
 <button id="back" class="pri" style="width:100%;margin-top:12px" hidden>回到今天</button>
+<div id="mv" hidden><b>把之前的记录搬过来</b><p class="soft">刚才已经复制了你的记录。在下面贴上，再按搬过来。</p><textarea id="mb" rows="2" aria-label="备份码" style="margin-top:8px"></textarea><button id="mg" class="pri">搬过来</button><button id="ms">我是第一次用，不用搬</button><p id="mm" class="soft" role="status" style="margin-top:8px"></p></div>
 <div id="ring"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><button id="tap" disabled aria-label="短咒加一次"><b id="n">0</b><span id="sub">短咒 · 念一次点一下</span></button></div>
 <p id="sm">OM BENZA SATTO HUM</p>
 <div class="row"><button id="fill" disabled>一次记满</button><button id="undo" disabled>短咒退回一次</button></div>
@@ -56,8 +57,11 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.facts b{display:block;font-size:22px;line-height:1.3}
 #sp div{display:grid;grid-template-columns:86px 1fr 74px;gap:10px;align-items:center;padding:6px 0}#sp .bar{margin:0}#sp span:last-child{text-align:end}
 </style>
-<style>.tr{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;margin-bottom:8px}.tr input{min-height:48px;font-size:18px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--off);border-radius:10px;padding:6px 12px;width:100%}.tr a{background:var(--acc);color:var(--on);padding:0 14px}.tr button{padding:0;font-size:20px}</style>
-<section><h2>每天提醒我</h2><p class="soft" style="margin-bottom:12px">一天要提醒几次，就加几个时间。时间到了，手机跳出讯息，不像闹钟一直响。</p><div id="tl"></div><button id="ta" style="width:100%">＋ 多加一个时间</button><p id="rn" class="soft" role="status" style="margin-top:10px"></p></section>
+<style>.tr{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px;margin-bottom:8px}.tr input{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;height:52px;margin:0;font-size:20px;font-weight:700;text-align:center;color:var(--ink);background:var(--card);border:1px solid var(--off);border-radius:12px;padding:6px 12px}.tr input::-webkit-date-and-time-value{text-align:center}.tr button{padding:0;font-size:22px}
+#pn{width:100%;min-height:54px;margin-top:10px}#ios{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:10px}#ios ol{margin:8px 0 0;padding-left:1.4em}#ios li{margin:6px 0}#mv{background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:14px 16px;margin-top:12px}#mv button{width:100%;margin-top:8px}</style>
+<section><h2>每天提醒我</h2><p class="soft" style="margin-bottom:12px">选好时间，手机就会跳出通知。一天要提醒几次，就加几个时间。</p><div id="tl"></div><button id="ta" style="width:100%">＋ 多加一个时间</button><button id="pn" class="pri">开启手机通知</button><button id="px" style="width:100%;margin-top:8px" hidden>关掉通知</button>
+<div id="ios" hidden><b>iPhone 要先把这页放到主屏幕</b><ol><li>用 Safari 打开这页，按「分享」</li><li>选「加入主屏幕」，再按「添加」</li><li>从主屏幕的新图标打开，回到这里再按「开启手机通知」</li></ol><p class="soft" style="margin-top:8px" id="ic"></p></div>
+<p id="rn" class="soft" role="status" style="margin-top:10px"></p></section>
 <section><p class="soft">短咒累计</p><p id="tot">0</p><div class="bar"><i id="pct" style="width:0"></i></div><p class="soft" id="left"></p>
 <div class="facts"><p><b id="streak">–</b><span class="soft">连续天数</span></p><p><b id="days">–</b><span class="soft">圆满天数</span></p><p><b id="ltot">–</b><span class="soft">长咒累计</span></p></div></section>
 <style>
@@ -92,7 +96,7 @@ label input{display:block;width:100%;min-height:46px;margin-top:4px;font-size:16
 <details id="bak"><summary>备份与恢复</summary><p class="soft">备份码可以把记录搬到另一台手机。把这页加到手机主屏幕，记录会更稳妥。</p><button id="bc" style="width:100%;margin-top:10px" disabled>复制备份码</button><label>贴上备份码<textarea id="bk" rows="3" style="display:block;width:100%;margin-top:4px;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--off);border-radius:10px;padding:8px 12px"></textarea></label><button id="br" style="width:100%" disabled>恢复记录</button><p id="bm" class="soft" role="status" style="margin-top:8px"></p></details></section>
 </main>
 <dialog id="cd" aria-labelledby="dt"><svg viewBox="0 0 120 120" role="img" aria-label="莲花"></svg><h2 id="dt"></h2><p id="dm"></p><p id="dg" class="soft"></p><button class="pri" id="dc">继续</button></dialog>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="config.js"></script><script src="cloud.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script><script src="config.js?v=2"></script><script src="cloud.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0'),fmt=n=>n.toLocaleString('en-US');
@@ -104,7 +108,7 @@ const full=v=>v[0]>=cfg.d&&v[1]>=cfg.e;
 function put(k,v){const m=k.slice(0,7);M[m]={...M[m],[k.slice(8)]:v};dirty.add(m);stat('保存中…');clearTimeout(timer);timer=setTimeout(flush,500);draw()}
 const LS='mantra-v1',CF='mantra-cloud';let mode='',root='',bdb=null,me='',J='',R=null,nkd=false;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(e){return v===undefined?null:false}};
-const pack=()=>JSON.stringify({v:1,M,cfg}),unpack=t=>{try{const o=JSON.parse(t);return o&&typeof o==='object'&&o.M&&typeof o.M==='object'?o:null}catch(e){return null}};
+const pack=()=>JSON.stringify({v:1,M,cfg,n:J,t:TT}),unpack=t=>{try{const o=JSON.parse(t);return o&&typeof o==='object'&&o.M&&typeof o.M==='object'?o:null}catch(e){return null}};
 const num=x=>Number.isFinite(+x)?Math.min(1e6,Math.max(0,Math.floor(+x))):0;
 function merge(o){const ch=new Set();for(const m in o.M)if(/^\d{4}-(0[1-9]|1[0-2])$/.test(m))for(const d in o.M[m]){if(!/^(0[1-9]|[12]\d|3[01])$/.test(d))continue;const x=o.M[m][d]||[],v=(M[m]||{})[d]||[0,0],n=[Math.max(v[0],num(x[0])),Math.max(v[1],num(x[1]))];if(n[0]!==v[0]||n[1]!==v[1]){M[m]={...M[m],[d]:n};ch.add(m)}}return ch}
 function useCfg(o){if(!o)return;for(const f in cfg){const x=o[f];if(f==='s'||f==='l'){if(typeof x==='string'&&x.trim())cfg[f]=x.slice(0,20)}else if(Number.isFinite(x)&&x>=(f==='b'||f==='e'?0:1)&&x<=1e8)cfg[f]=Math.floor(x)}if(!edited)form()}
@@ -161,14 +165,26 @@ $('set').oninput=()=>edited=true;
 $('save').onclick=async()=>{for(const i in F){const f=F[i],x=$(i).value.trim();if(f==='s'||f==='l')cfg[f]=x||cfg[f];else{const n=parseInt(x.replace(/[,，\s]/g,''),10);if(n>=(f==='b'||f==='e'?0:1)&&n<=1e8)cfg[f]=n}}form();draw();stat('保存中…');try{await store('/settings',{...cfg});edited=false;stat('设定已保存')}catch(e){stat('设定未保存，请再按一次')}};
 const take=q=>q.docs.forEach(x=>{const o=x.data();if(o&&o.m&&!dirty.has(o.m)&&!busy)M[o.m]={...o.d}});
 const setc=s=>{if(s.exists){const o=s.data();for(const f in cfg)if(typeof o[f]===typeof cfg[f])cfg[f]=o[f];if(!edited)form()}};
-const AND=/Android/i.test(navigator.userAgent);
-let TT;try{TT=JSON.parse(ls('mantra-times'))}catch(e){}if(!Array.isArray(TT)||!TT.length)TT=['21:00'];TT=TT.filter(t=>/^([01]\d|2[0-3]):(00|15|30|45)$/.test(t)).slice(0,12);
-const link=T=>{const [H,I]=T.split(':').map(Number),hm=p2(H)+p2(I);if(!AND)return 'remind/'+hm+'.ics';const d=new Date(),e=new Date(d);e.setHours(H,I+10,0,0);const day=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate());return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('念咒功课时间到了')+'&details='+encodeURIComponent('念完打卡：'+location.origin+location.pathname)+'&dates='+day(d)+'T'+hm+'00/'+day(e)+'T'+p2(e.getHours())+p2(e.getMinutes())+'00&recur='+encodeURIComponent('RRULE:FREQ=DAILY')};
-function times(){ls('mantra-times',JSON.stringify(TT));$('tl').replaceChildren(...TT.map((T,i)=>{const r=document.createElement('div'),t=document.createElement('input'),a=document.createElement('a'),x=document.createElement('button');r.className='tr';t.type='time';t.step=900;t.value=T;t.setAttribute('aria-label','提醒时间');
- t.onchange=()=>{if(!t.value)return;let [H,I]=t.value.split(':').map(Number);const n=p2(H)+':'+p2(Math.floor(I/15)*15);if(TT.includes(n)&&n!==T){$('rn').textContent=n+' 已经有了。';t.value=T;return}TT[i]=n;t.value=n;a.href=link(n);ls('mantra-times',JSON.stringify(TT))};
- a.className='btn';a.textContent='加到手机';a.href=link(T);if(AND){a.target='_blank';a.rel='noopener'}x.textContent='×';x.setAttribute('aria-label','拿掉 '+T);x.onclick=()=>{TT.splice(i,1);times()};r.append(t,a,x);return r}));$('ta').disabled=TT.length>=12}
-$('ta').onclick=()=>{const o=['21:00','07:00','12:30','18:00','09:00','15:00','22:30','06:00','10:30','13:30','16:30','19:30'];TT.push(o.find(t=>!TT.includes(t))||'00:00');times()};times();
-$('rn').textContent=(AND?'每个时间按一次「加到手机」。会打开 Google 日历，把通知改成「活动开始时」，再按保存。':'每个时间按一次「加到手机」，在日历里按「添加」就好。')+'要取消或改时间，请到手机日历删掉旧的。';
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),APP=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+let on=false,TT;const good=t=>/^([01]\d|2[0-3]):[0-5][05]$/.test(t);try{TT=JSON.parse(ls('mantra-times'))}catch(e){}TT=(Array.isArray(TT)?TT:[]).filter(good).slice(0,12);if(!TT.length)TT=['21:00'];
+const say=t=>$('rn').textContent=t;
+async function keep(){ls('mantra-times',JSON.stringify(TT));if(!on)return;try{await window.PUSH.save(TT);say('已改好。每天 '+[...TT].sort().join('、')+' 会跳出通知。')}catch(e){say('时间没保存到，请再改一次。')}}
+function times(){$('tl').replaceChildren(...TT.map((T,i)=>{const r=document.createElement('div'),t=document.createElement('input'),x=document.createElement('button');r.className='tr';t.type='time';t.step=300;t.value=T;t.setAttribute('aria-label','提醒时间');
+ const fix=()=>{if(!t.value){t.value=TT[i];return}let [H,I]=t.value.split(':').map(Number);const n=p2(H)+':'+p2(Math.floor(I/5)*5);t.value=n;if(n===TT[i])return;if(TT.includes(n)){say(n+' 已经有了，请选别的时间。');t.value=TT[i];return}TT[i]=n;keep()};t.onblur=fix;
+ x.textContent='×';x.setAttribute('aria-label','拿掉 '+T);x.disabled=TT.length<2;x.onclick=()=>{TT.splice(i,1);times();keep()};r.append(t,x);return r}));$('ta').disabled=TT.length>=12}
+$('ta').onclick=()=>{const o=['21:00','07:00','12:30','18:00','09:00','15:00','22:30','06:00','10:30','13:30','16:30','19:30'];TT.push(o.find(t=>!TT.includes(t))||'00:00');times();keep()};
+function bell(){$('pn').hidden=on;$('px').hidden=!on}
+$('pn').onclick=async()=>{
+ if(IOS&&!APP){$('ios').hidden=false;let c=false;try{await navigator.clipboard.writeText(pack());c=true}catch(e){}$('ic').textContent=c?'你的念咒记录已经复制好了，打开新图标后贴上就会搬过去。':'先到最下面「备份与恢复」复制备份码，打开新图标后贴上，记录就会搬过去。';return}
+ if(!('Notification' in window)||!window.PUSH){say(IOS?'这台 iPhone 要更新到 iOS 16.4 或以上才能跳通知。':'这个浏览器不能跳通知，请换 Chrome 打开。');return}
+ const p=await Notification.requestPermission();if(p!=='granted'){say('通知没有打开。请到手机设置，允许这个网站或「持咒」跳通知，再按一次。');return}
+ $('pn').disabled=true;say('开启中…');try{await window.PUSH.enable(TT);on=true;say('已开启。每天 '+[...TT].sort().join('、')+' 会跳出通知，可能晚几分钟。')}catch(e){say('没开启到，请检查网络再按一次。')}$('pn').disabled=false;bell()};
+$('px').onclick=async()=>{try{await window.PUSH.disable();on=false;bell();say('通知已关掉。')}catch(e){say('没关到，请再按一次。')}};
+times();bell();
+async function wake(){if(!window.PUSH)return;try{const v=await window.PUSH.load();if(!v)return;const l=v.h.split(',').filter(good);if(l.length){TT=l;ls('mantra-times',JSON.stringify(TT));times()}if('Notification' in window&&Notification.permission==='granted'){on=true;await window.PUSH.refresh(TT)}bell()}catch(e){}}
+function fresh(){if(IOS&&APP&&mode==='cloud'&&!ls('mantra-moved')&&!Object.keys(M).length)$('mv').hidden=false}
+$('ms').onclick=()=>{ls('mantra-moved','1');$('mv').hidden=true};
+$('mg').onclick=async()=>{const o=unpack($('mb').value.trim());if(!o){$('mm').textContent='这不是完整的记录。请回到 Safari，再按一次「开启手机通知」来复制。';return}for(const m of merge(o))dirty.add(m);useCfg(o.cfg);if(typeof o.n==='string'&&o.n.trim()&&!J)$('nk').value=o.n.slice(0,16);if(Array.isArray(o.t)&&o.t.filter(good).length){TT=o.t.filter(good).slice(0,12);times();keep()}draw();try{await store('/settings',{...cfg});await flush();if(dirty.size)throw 0;if($('nk').value.trim()&&!J)$('jb').click();ls('mantra-moved','1');$('mv').hidden=true}catch(e){$('mm').textContent='没保存到，请再按一次。'}};
 const nap=t=>new Promise(r=>setTimeout(r,t));
 const cap=x=>Number.isFinite(+x)?Math.max(0,Math.floor(+x)):0;
 const hid=n=>'m-'+[...new TextEncoder().encode(n)].map(x=>x.toString(16).padStart(2,'0')).join('');let own=false,arm='';
@@ -176,7 +192,7 @@ const mine=()=>{const v=get(today());return{n:J,S:sum().S,st:streak(),d:today(),
 function bshow(){const loc=mode==='local';$('jb').textContent=J?'更新名字':'写上名字，一起精进';$('jl').hidden=!J;$('ow').hidden=!own;if(!R&&!loc)return;
  const L=(R||[]).filter(x=>!(loc&&J&&x.id===hid(J)));if(loc&&J)L.push({id:'me',...mine()});
  $('bs').textContent=loc?(!J?'现在连不上云端，次数先存在这台手机。':'现在连不上云端，次数先存在这台手机，下次连上会自动上榜。')+'':L.length?L.length+' 人一起精进，今天圆满 '+L.filter(x=>x.d===today()&&x.ok===true).length+' 人。打开这页的人都看得到这个榜。':'还没有人加入，你来做第一个。';
- L.sort((a,b)=>cap(b.S)-cap(a.S));
+ L.sort((a,b)=>cap(b.S)-cap(a.S));{const seen=new Map();for(let i=0;i<L.length;i++){const k=String(L[i].n||'').trim(),p=seen.get(k);if(p===undefined)seen.set(k,i);else{if(L[i].id===me)L[p]={...L[p],id:me};L.splice(i--,1)}}}
  $('brd').replaceChildren(...L.map((x,i)=>{const e=document.createElement('div'),t=x.d===today(),me1=x.id==='me'||(!loc&&x.id===me),add=(g,s,c)=>{const n=document.createElement(g);n.textContent=s;n.className=c||'';e.append(n);return n};if(t&&x.ok===true)e.className='done';
   add('span',i+1,'rk');add('b',String(x.n||'同修').slice(0,16)+(me1?'（我）':''));add('b',fmt(cap(x.S)),'num');add('span',t?(x.ok===true?'今天圆满':'今天 '+cap(x.v)+' 次'):'今天还没报告','soft').style.gridColumn=2;add('span',t||nx(String(x.d||'2000-01-01'))===today()?'连续 '+cap(x.st)+' 天':'上次 '+String(x.d||'').slice(5,10).replace('-','.'),'soft num');
   if(own&&$('ow').open&&!me1){const q=add('button',arm===x.id?'确定移除？':'移除','rm');q.onclick=async()=>{if(arm!==x.id){arm=x.id;bshow();return}arm='';try{await bdb.doc('board/'+x.id).delete()}catch(e){$('ir').textContent='没移除到，请再试。'}}}
@@ -202,7 +218,7 @@ async function boot(){
  if(!d||!id||can===false){clearTimeout(slow);if(known&&can!==false){stat('连不上云端，请稍后重开');return}goLocal();return}
  db=d;root='data/users/'+id;const C=db.collection(root+'/lists/months'),A=db.doc(root+'/settings');let hasC=false;
  for(;;){try{const [q,s]=await Promise.all([C.get(),A.get()]);if(!q.metadata?.fromCache&&!s.metadata?.fromCache){take(q);hasC=s.exists;setc(s);break}}catch(e){stat('读取失败，重试中')}await nap(2000)}
- clearTimeout(slow);mode='cloud';ready=true;stat('已同步');draw();bshow();
+ clearTimeout(slow);mode='cloud';ready=true;stat('已同步');draw();bshow();fresh();wake();
  const o=unpack(ls(LS));if(o){try{for(const m of merge(o))dirty.add(m);if(!hasC){useCfg(o.cfg);await store('/settings',{...cfg})}await flush();if(mode==='cloud'&&!dirty.size)ls(LS,null)}catch(e){}draw()}
  if(mode!=='cloud')return;
  C.onSnapshot(q=>{if(mode==='cloud'&&!q.metadata?.fromCache){take(q);draw()}},()=>stat('同步中断，请重开'));
