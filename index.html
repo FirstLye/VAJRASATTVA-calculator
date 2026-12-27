@@ -38,7 +38,8 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 <header><h1 id="day">今天</h1><span class="soft" id="stat" role="status">读取中…</span></header>
 <p id="loc" class="soft" style="background:var(--card);border-radius:12px;padding:10px 14px;margin-top:12px" hidden></p>
 <button id="back" class="pri" style="width:100%;margin-top:12px" hidden>回到今天</button>
-<div id="mv" hidden><b>把之前的记录搬过来</b><p class="soft">刚才已经复制了你的记录。在下面贴上，再按搬过来。</p><textarea id="mb" rows="2" aria-label="备份码" style="margin-top:8px"></textarea><button id="mg" class="pri">搬过来</button><button id="ms">我是第一次用，不用搬</button><p id="mm" class="soft" role="status" style="margin-top:8px"></p></div>
+<a id="tip" href="#ios" hidden><span>iPhone 要先加到主屏幕，才收得到提醒</span><span style="flex:none">看步骤</span></a>
+<div id="mv" hidden><b>把之前的记录搬过来</b><p class="soft">刚才已经复制了你的记录。在下面的框里长按，选「粘贴」（Paste），再按「搬过来」。</p><textarea id="mb" rows="2" aria-label="备份码" style="margin-top:8px"></textarea><button id="mg" class="pri">搬过来</button><button id="ms">我是第一次用，不用搬</button><p id="mm" class="soft" role="status" style="margin-top:8px"></p></div>
 <div id="ring"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><button id="tap" disabled aria-label="短咒加一次"><b id="n">0</b><span id="sub">短咒 · 念一次点一下</span></button></div>
 <p id="sm">OM BENZA SATTO HUM</p>
 <div class="row"><button id="fill" disabled>一次记满</button><button id="undo" disabled>短咒退回一次</button></div>
@@ -58,9 +59,17 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 #sp div{display:grid;grid-template-columns:86px 1fr 74px;gap:10px;align-items:center;padding:6px 0}#sp .bar{margin:0}#sp span:last-child{text-align:end}
 </style>
 <style>.tr{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px;margin-bottom:8px}.tr input{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;height:52px;margin:0;font-size:20px;font-weight:700;text-align:center;color:var(--ink);background:var(--card);border:1px solid var(--off);border-radius:12px;padding:6px 12px}.tr input::-webkit-date-and-time-value{text-align:center}.tr button{padding:0;font-size:22px}
-#pn{width:100%;min-height:54px;margin-top:10px}#ios{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:10px}#ios ol{margin:8px 0 0;padding-left:1.4em}#ios li{margin:6px 0}#mv{background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:14px 16px;margin-top:12px}#mv button{width:100%;margin-top:8px}</style>
+#pn{width:100%;min-height:54px;margin-top:10px}#ios{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:16px;margin-top:12px;scroll-margin-top:12px}#ios h3{font-size:19px;line-height:1.3;margin:0 0 4px}#ios ol{list-style:none;counter-reset:s;margin:14px 0;padding:0}#ios li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--off)}#ios li>svg,#ios li>img{width:44px;height:44px;border-radius:10px;padding:9px;background:var(--bg);fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#ios li>img{padding:0}#ios li b::before{content:counter(s) ". "}#ios li button{width:100%;margin-top:8px}
+#tip{display:flex;align-items:center;gap:10px;background:var(--acc);color:var(--on);border-radius:12px;padding:10px 14px;margin-top:12px;text-decoration:none;font-weight:700;min-height:48px}#tip span{flex:1}#mv{background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:14px 16px;margin-top:12px}#mv button{width:100%;margin-top:8px}</style>
 <section><h2>每天提醒我</h2><p class="soft" style="margin-bottom:12px">选好时间，手机就会跳出通知。一天要提醒几次，就加几个时间。</p><div id="tl"></div><button id="ta" style="width:100%">＋ 多加一个时间</button><button id="pn" class="pri">开启手机通知</button><button id="px" style="width:100%;margin-top:8px" hidden>关掉通知</button>
-<div id="ios" hidden><b>iPhone 要先把这页放到主屏幕</b><ol><li>用 Safari 打开这页，按「分享」</li><li>选「加入主屏幕」，再按「添加」</li><li>从主屏幕的新图标打开，回到这里再按「开启手机通知」</li></ol><p class="soft" style="margin-top:8px" id="ic"></p></div>
+<div id="ios" hidden><h3>iPhone 请先加到主屏幕</h3><p class="soft">苹果规定，网站要先加到主屏幕，才能跳出通知。跟着做一次就好，大约一分钟。</p>
+<ol><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3V16H8"/></svg><div><b>复制我的记录</b><p class="soft">新图标是重新开始的，等一下贴上就会搬过去。还没念过可以跳过。</p><button id="cy" class="pri">复制我的记录</button><p class="soft" id="ic" role="status"></p></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 6.500L12 2.500L16 6.500M7 10H5V21.500H19V10H17"/></svg><div><b>按「分享」</b><p class="soft">这个图标在 Safari 的底部或顶部。看不到就先按「⋯」。</p></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8V16M8 12H16"/></svg><div><b>选「添加到主屏幕」</b><p class="soft">英文是 Add to Home Screen，要往下滑才看到。如果有「作为网页 App 打开」（Open as Web App），要开着，再按「添加」。</p></div></li>
+<li><img src="icon.png" alt="" width="34" height="34"><div><b>从主屏幕打开「持咒」</b><p class="soft">按这个图标打开，贴上记录，按「搬过来」。以后都从这里打开。</p></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11A6 6 0 0 1 18 11V17L20 19H4ZM10 21.500H14"/></svg><div><b>按「开启手机通知」</b><p class="soft">在「每天提醒我」这里按，再选「允许」（Allow）。</p></div></li></ol>
+<p class="soft">在 WhatsApp 或 Telegram 里打开的，找不到「添加到主屏幕」时，请复制网址，改用 Safari 打开。</p></div>
+<p id="adr" class="soft" style="margin-top:10px" hidden>请用 Chrome 打开这页，按「开启手机通知」，再选「允许」。</p>
 <p id="rn" class="soft" role="status" style="margin-top:10px"></p></section>
 <section><p class="soft">短咒累计</p><p id="tot">0</p><div class="bar"><i id="pct" style="width:0"></i></div><p class="soft" id="left"></p>
 <div class="facts"><p><b id="streak">–</b><span class="soft">连续天数</span></p><p><b id="days">–</b><span class="soft">圆满天数</span></p><p><b id="ltot">–</b><span class="soft">长咒累计</span></p></div></section>
@@ -139,7 +148,7 @@ function draw(){
  const R=N>60?1.9:N>36?3.6:6;$('ring').firstElementChild.innerHTML=Array.from({length:N},(_,i)=>{const a=i/N*2*Math.PI-Math.PI/2;return `<circle cx="${100+88*Math.cos(a)}" cy="${100+88*Math.sin(a)}" r="${R}" class="${i<Math.floor(r/g*N+1e-9)?'on':''}"/>`}).join('');
  $('ln').textContent=cfg.l;$('lc').textContent=v[1]+' / '+cfg.e;$('long').classList.toggle('done',v[1]>=cfg.e);
  $('fill').textContent='记满 '+g+' 次';$('back').hidden=!sel;
- for(const i of['tap','long','save','bc','br','rp','jb'])$(i).disabled=!ready;$('fill').disabled=!ready||v[0]>=g;$('undo').disabled=!ready||!v[0];$('lu').disabled=!ready||!v[1];
+ for(const i of['tap','long','save','bc','br','rp','jb','cy'])$(i).disabled=!ready;$('fill').disabled=!ready||v[0]>=g;$('undo').disabled=!ready||!v[0];$('lu').disabled=!ready||!v[1];
  const {S,L,D,best,at}=sum();
  const left=Math.max(0,cfg.t-S);$('tot').textContent=fmt(S);$('pct').style.width=Math.min(100,S/cfg.t*100)+'%';
  const need=Math.ceil(left/g),fin=new Date();fin.setDate(fin.getDate()+need);
@@ -173,9 +182,10 @@ function times(){$('tl').replaceChildren(...TT.map((T,i)=>{const r=document.crea
  const fix=()=>{if(!t.value){t.value=TT[i];return}let [H,I]=t.value.split(':').map(Number);const n=p2(H)+':'+p2(Math.floor(I/5)*5);t.value=n;if(n===TT[i])return;if(TT.includes(n)){say(n+' 已经有了，请选别的时间。');t.value=TT[i];return}TT[i]=n;keep()};t.onblur=fix;
  x.textContent='×';x.setAttribute('aria-label','拿掉 '+T);x.disabled=TT.length<2;x.onclick=()=>{TT.splice(i,1);times();keep()};r.append(t,x);return r}));$('ta').disabled=TT.length>=12}
 $('ta').onclick=()=>{const o=['21:00','07:00','12:30','18:00','09:00','15:00','22:30','06:00','10:30','13:30','16:30','19:30'];TT.push(o.find(t=>!TT.includes(t))||'00:00');times();keep()};
-function bell(){$('pn').hidden=on;$('px').hidden=!on}
+const WEB=IOS&&!APP;function bell(){$('pn').hidden=on||WEB;$('px').hidden=!on;$('ios').hidden=$('tip').hidden=!WEB;$('adr').hidden=on||!/Android/i.test(navigator.userAgent)}
+$('cy').onclick=async()=>{const t=pack();try{await navigator.clipboard.writeText(t);$('ic').textContent='已复制。接着做第 2 步，中间不要复制别的东西。'}catch(e){$('bak').open=true;$('bk').value=t;$('ic').textContent='请到最下面「备份与恢复」，手动复制框里的文字。'}};
+$('tip').onclick=e=>{e.preventDefault();$('ios').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('pn').onclick=async()=>{
- if(IOS&&!APP){$('ios').hidden=false;let c=false;try{await navigator.clipboard.writeText(pack());c=true}catch(e){}$('ic').textContent=c?'你的念咒记录已经复制好了，打开新图标后贴上就会搬过去。':'先到最下面「备份与恢复」复制备份码，打开新图标后贴上，记录就会搬过去。';return}
  if(!('Notification' in window)||!window.PUSH){say(IOS?'这台 iPhone 要更新到 iOS 16.4 或以上才能跳通知。':'这个浏览器不能跳通知，请换 Chrome 打开。');return}
  const p=await Notification.requestPermission();if(p!=='granted'){say('通知没有打开。请到手机设置，允许这个网站或「持咒」跳通知，再按一次。');return}
  $('pn').disabled=true;say('开启中…');try{await window.PUSH.enable(TT);on=true;say('已开启。每天 '+[...TT].sort().join('、')+' 会跳出通知，可能晚几分钟。')}catch(e){say('没开启到，请检查网络再按一次。')}$('pn').disabled=false;bell()};
@@ -184,7 +194,7 @@ times();bell();
 async function wake(){if(!window.PUSH)return;try{const v=await window.PUSH.load();if(!v)return;const l=v.h.split(',').filter(good);if(l.length){TT=l;ls('mantra-times',JSON.stringify(TT));times()}if('Notification' in window&&Notification.permission==='granted'){on=true;await window.PUSH.refresh(TT)}bell()}catch(e){}}
 function fresh(){if(IOS&&APP&&mode==='cloud'&&!ls('mantra-moved')&&!Object.keys(M).length)$('mv').hidden=false}
 $('ms').onclick=()=>{ls('mantra-moved','1');$('mv').hidden=true};
-$('mg').onclick=async()=>{const o=unpack($('mb').value.trim());if(!o){$('mm').textContent='这不是完整的记录。请回到 Safari，再按一次「开启手机通知」来复制。';return}for(const m of merge(o))dirty.add(m);useCfg(o.cfg);if(typeof o.n==='string'&&o.n.trim()&&!J)$('nk').value=o.n.slice(0,16);if(Array.isArray(o.t)&&o.t.filter(good).length){TT=o.t.filter(good).slice(0,12);times();keep()}draw();try{await store('/settings',{...cfg});await flush();if(dirty.size)throw 0;if($('nk').value.trim()&&!J)$('jb').click();ls('mantra-moved','1');$('mv').hidden=true}catch(e){$('mm').textContent='没保存到，请再按一次。'}};
+$('mg').onclick=async()=>{const o=unpack($('mb').value.trim());if(!o){$('mm').textContent='这不是完整的记录。请回到 Safari，再按一次「复制我的记录」。';return}for(const m of merge(o))dirty.add(m);useCfg(o.cfg);if(typeof o.n==='string'&&o.n.trim()&&!J)$('nk').value=o.n.slice(0,16);if(Array.isArray(o.t)&&o.t.filter(good).length){TT=o.t.filter(good).slice(0,12);times();keep()}draw();try{await store('/settings',{...cfg});await flush();if(dirty.size)throw 0;if($('nk').value.trim()&&!J)$('jb').click();ls('mantra-moved','1');$('mv').hidden=true}catch(e){$('mm').textContent='没保存到，请再按一次。'}};
 const nap=t=>new Promise(r=>setTimeout(r,t));
 const cap=x=>Number.isFinite(+x)?Math.max(0,Math.floor(+x)):0;
 const hid=n=>'m-'+[...new TextEncoder().encode(n)].map(x=>x.toString(16).padStart(2,'0')).join('');let own=false,arm='';
