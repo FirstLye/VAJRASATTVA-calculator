@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="持咒"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="持咒"><meta name="theme-color" content="#0c1433"><meta name="robots" content="noindex">
 <title>十万遍持咒记录</title>
 <meta name="claude:search" content="A daily mantra counter in Chinese. Tap a ring of beads for each short mantra, tick off the long mantra, and watch the running total move towards 100,000. Shows the mantra text, reward cards showing photographs of a Vajrasattva thangka and gilt statues at milestones, an opt-in group board of practice progress, streak, a month calendar for back-filling missed days, and a forecast finish date. Each person who opens it keeps their own separate record, with a backup code to move it. Also known as a mala counter, japa counter or 念咒计数器.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e6e4e0,#17191d);--ink:light-dark(#20242b,#eceae6);--soft:light-dark(#5a5e66,#a9adb5);--card:light-dark(#f6f5f2,#22252b);--off:light-dark(#c9c6c0,#3b3f48);--acc:light-dark(#1d3f9e,#8fabff);--on:light-dark(#fff,#10131a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0c1433;--ink:#f3f1ea;--soft:#b9c1dd;--card:#1b2650;--off:#3c4878;--acc:#f0c75e;--on:#1a1430}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(stars.svg) 0 0/400px 600px,radial-gradient(90% 45% at 82% 8%,#4a3a8c99,transparent 70%),radial-gradient(80% 40% at 10% 62%,#2a5aa066,transparent 70%),linear-gradient(#0a1030,#131c48 55%,#241b4d)}
+html{background:#0c1433}body{margin:0;background:transparent;color:var(--ink);font:16px/1.55 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
 main{max-width:520px;margin:auto;padding:20px 18px 48px}
 h1{font-size:20px;line-height:1.2;margin:0;font-weight:700}h2{font-size:20px;margin:0 0 10px}
 p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:12px;background:var(--card);padding:8px 14px}
