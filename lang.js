@@ -26,6 +26,7 @@ const s1 = (n, w) => n + ' ' + w + (n === '1' ? '' : 's');
 const P = [
 [/^欢迎，(.+)$/, m => 'Welcome, ' + m[1]],
 [/^(今天|补记) (\d+) 月 (\d+) 日$/, m => (m[1] === '今天' ? 'Today, ' : 'Editing ') + m[3] + ' ' + MON[m[2] - 1]],
+[/^短咒 ([\d,]+)$/, m => 'Short ' + m[1]], [/^长咒 ([\d,–]+)$/, m => 'Long ' + m[1]], [/^(今天圆满|今天 [\d,]+ 次|今天还没报告) · (.+)$/, m => tr(m[1]) + ' · ' + tr(m[2])],
 [/^(.+) · 今天圆满$/, m => tr(m[1]) + ' · done today'], [/^(.+) · 还差 ([\d,]+) 次$/, m => tr(m[1]) + ' · ' + m[2] + ' to go'], [/^(.+) · ([\d,]+) 次圆满$/, m => tr(m[1]) + ' · ' + m[2] + ' done'],
 [/^记满 ([\d,]+) 次$/, m => 'Fill to ' + m[1]],
 [/^目标 ([\d,]+)，还剩 ([\d,]+)。每天 ([\d,]+) 次，约 (\d+) 年 (\d+) 月圆满。$/, m => `Goal ${m[1]}, ${m[2]} left. At ${m[3]} a day, you finish around ${MON[m[5] - 1]} ${m[4]}.`],
@@ -36,7 +37,7 @@ const P = [
 [/^(.+) · ([\d,]+) 次$/, m => tr(m[1]) + ' · ' + m[2]], [/^(.+?) 同时点亮连续 (\d+) 天勋章。$/, m => tr(m[1]) + ` You also lit the ${m[2]}-day badge.`], [/^累计 ([\d,]+) 次。(?:离下一张庄严相卡还差 ([\d,]+) 次。)?$/, m => `Total ${m[1]}.` + (m[2] ? ` ${m[2]} to your next card.` : '')],
 [/^已改好。每天 (.+) 会跳出通知。$/, m => `Updated. You will be notified daily at ${m[1].replace(/、/g, ', ')}.`], [/^已开启。每天 (.+) 会跳出通知，可能晚几分钟。$/, m => `On. You will be notified daily at ${m[1].replace(/、/g, ', ')}. It may be a few minutes late.`],
 [/^(\d\d:\d\d) 已经有了，请选别的时间。$/, m => m[1] + ' is already there. Pick another time.'], [/^拿掉 (.+)$/, m => 'Remove ' + m[1]],
-[/^(\d+) 人一起精进，今天圆满 (\d+) 人。.*$/, m => `${m[1]} practising together, ${m[2]} done today. Anyone who opens this page can see the board.`],
+[/^(\d+) 人一起精进，今天圆满 (\d+) 人。.*$/, m => `${m[1]} practising together, ${m[2]} done today. Ranked by short mantras. Anyone who opens this page can see the board.`],
 [/^(.+)（我）$/, m => m[1] + ' (me)'], [/^今天 ([\d,]+) 次$/, m => m[1] + ' today'], [/^连续 (\d+) 天$/, m => m[1] + '-day streak'], [/^上次 (.+)$/, m => 'Last ' + m[1]],
 [/^「(.+)」已经有人用了.*$/, m => `"${m[1]}" is already taken. Please choose another name, for example add your surname or a number. If it is your own old record, paste your backup code under Backup and restore first.`],
 [/^请手动复制：\n([\s\S]+)$/, m => 'Please copy by hand:\n' + m[1]]

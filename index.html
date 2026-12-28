@@ -209,7 +209,7 @@ $('mg').onclick=async()=>{const o=unpack($('mb').value.trim());if(!o){$('mm').te
 const nap=t=>new Promise(r=>setTimeout(r,t));
 const cap=x=>Number.isFinite(+x)?Math.max(0,Math.floor(+x)):0;
 const hid=n=>'m-'+[...new TextEncoder().encode(n)].map(x=>x.toString(16).padStart(2,'0')).join('');let own=false,arm='';
-const mine=()=>{const v=get(today());return{n:J,S:sum().S,st:streak(),d:today(),v:v[0],ok:full(v)}};
+const mine=()=>{const v=get(today());const t=sum();return{n:J,S:t.S,L:t.L,st:streak(),d:today(),v:v[0],ok:full(v)}};
 /* 名字不能重复：大小写、空格、全半角不同也算一样。从备份码搬过来的本人可以沿用旧名字 */
 const same=n=>String(n||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase();
 /* 27 日搬过记录的旧用户，旧备份码里没有名字，让他们沿用一次 */
@@ -218,10 +218,10 @@ const taken=n=>same(n)!==same(J)&&!old()&&same(n)!==ls('mantra-mine')&&(R||[]).s
 const mineName=o=>{if(typeof o.n==='string'&&same(o.n))ls('mantra-mine',same(o.n))};
 function bshow(){const loc=mode==='local';$('jb').textContent=J?'更新名字':'写上名字，一起精进';$('jl').hidden=!J;$('ow').hidden=!own;if(!R&&!loc)return;
  const L=(R||[]).filter(x=>!(loc&&J&&x.id===hid(J)));if(loc&&J)L.push({id:'me',...mine()});
- $('bs').textContent=loc?(!J?'现在连不上云端，次数先存在这台手机。':'现在连不上云端，次数先存在这台手机，下次连上会自动上榜。')+'':L.length?L.length+' 人一起精进，今天圆满 '+L.filter(x=>x.d===today()&&x.ok===true).length+' 人。打开这页的人都看得到这个榜。':'还没有人加入，你来做第一个。';
  L.sort((a,b)=>cap(b.S)-cap(a.S));{const seen=new Map();for(let i=0;i<L.length;i++){const k=same(L[i].n),p=seen.get(k);if(p===undefined)seen.set(k,i);else{if(L[i].id===me)L[p]={...L[p],id:me};L.splice(i--,1)}}}
+ $('bs').textContent=loc?(!J?'现在连不上云端，次数先存在这台手机。':'现在连不上云端，次数先存在这台手机，下次连上会自动上榜。')+'':L.length?L.length+' 人一起精进，今天圆满 '+L.filter(x=>x.d===today()&&x.ok===true).length+' 人。排名看短咒。打开这页的人都看得到这个榜。':'还没有人加入，你来做第一个。';
  $('brd').replaceChildren(...L.map((x,i)=>{const e=document.createElement('div'),t=x.d===today(),me1=x.id==='me'||(!loc&&x.id===me),add=(g,s,c)=>{const n=document.createElement(g);n.textContent=s;n.className=c||'';e.append(n);return n};if(t&&x.ok===true)e.className='done';
-  add('span',i+1,'rk');add('b',String(x.n||'同修').slice(0,16)+(me1?'（我）':''));add('b',fmt(cap(x.S)),'num');add('span',t?(x.ok===true?'今天圆满':'今天 '+cap(x.v)+' 次'):'今天还没报告','soft').style.gridColumn=2;add('span',t||nx(String(x.d||'2000-01-01'))===today()?'连续 '+cap(x.st)+' 天':'上次 '+String(x.d||'').slice(5,10).replace('-','.'),'soft num');
+  add('span',i+1,'rk');add('b',String(x.n||'同修').slice(0,16)+(me1?'（我）':''));add('b','短咒 '+fmt(cap(x.S)),'num');add('span',(t?(x.ok===true?'今天圆满':'今天 '+cap(x.v)+' 次'):'今天还没报告')+' · '+(t||nx(String(x.d||'2000-01-01'))===today()?'连续 '+cap(x.st)+' 天':'上次 '+String(x.d||'').slice(5,10).replace('-','.')),'soft').style.gridColumn=2;add('b','长咒 '+(x.L==null?'–':fmt(cap(x.L))),'num');
   if(own&&$('ow').open&&!me1){const q=add('button',arm===x.id?'确定移除？':'移除','rm');q.onclick=async()=>{if(arm!==x.id){arm=x.id;bshow();return}arm='';try{await bdb.doc('board/'+x.id).delete()}catch(e){$('ir').textContent='没移除到，请再试。'}}}
   return e}))}
 function parse(t){const o=new Map(),re=/【十万遍持咒共修】\s*(\d{1,2}) 月 (\d{1,2}) 日\s*\n昵称：([^\n]{1,40})\n[^\n]*?(\d+)\/\d+，[^\n]*?(\d+)\/\d+(，今天圆满)?\s*\n累计 ([\d,]+) 次，连续 (\d+) 天/g;for(const m of t.replace(/\r/g,'').matchAll(re)){const n=m[3].trim().slice(0,16);if(!n)continue;const now=new Date();let y=now.getFullYear(),d=y+'-'+p2(m[1])+'-'+p2(m[2]);if(d>nx(today()))d=(y-1)+d.slice(4);const w={n,S:Math.min(1e9,cap(m[7].replace(/,/g,''))),st:Math.min(36500,cap(m[8])),d,v:Math.min(1e6,cap(m[5])),ok:!!m[6]},p=o.get(n);if(!p||w.d>p.d||(w.d===p.d&&w.S>=p.S))o.set(n,w)}return[...o.values()]}
@@ -231,7 +231,10 @@ const report=()=>{const v=get(today()),d=new Date();if(self.LANG?.()==='en'){con
 const needName=()=>{if(J)return false;$('rm').textContent='先写上名字，再发报告。';$('nk').focus();return true};
 $('wa').onclick=e=>{if(!ready||needName()){e.preventDefault();return}$('wa').href='https://wa.me/?text='+encodeURIComponent(report())};
 let pb=false,again=false;
-async function post(n){if(mode==='local'){bshow();return}if(mode!=='cloud'||!(n||J))return;if(pb&&!n){again=true;return}pb=true;const v=get(today());try{await bdb.doc('board/'+me).set({n:n||J,S:sum().S,st:streak(),d:today(),v:v[0],ok:full(v)})}finally{pb=false;if(again){again=false;post().catch(()=>{})}}}
+let noL=false,up=false;
+/* 旧的一行没有长咒次数，读完自己的记录后补一次 */
+const lift=()=>{const w=(R||[]).find(x=>x.id===me);if(w&&w.L==null&&!up&&mode==='cloud'&&J){up=true;post().catch(()=>{})}};
+async function post(n){if(mode==='local'){bshow();return}if(mode!=='cloud'||!(n||J))return;if(pb&&!n){again=true;return}pb=true;const w={...mine(),n:n||J},ref=bdb.doc('board/'+me);try{if(noL){delete w.L;await ref.set(w)}else try{await ref.set(w)}catch(e){if(e.code!=='invalid_argument')throw e;delete w.L;await ref.set(w);noL=true}}finally{pb=false;if(again){again=false;post().catch(()=>{})}}}
 $('nk').oninput=()=>nkd=true;
 $('jb').onclick=async()=>{const n=$('nk').value.trim();if(!n){$('jm').textContent='先写上名字。';$('nk').focus();return}if(!R&&mode!=='local'){$('jm').textContent='排行榜还在读取，请稍等再按。';return}if(taken(n)){$('jm').textContent='「'+n+'」已经有人用了，请换一个名字，例如加上姓氏或数字。如果那是你自己的旧记录，请先到最下面「备份与恢复」贴上备份码。';$('nk').focus();return}if(mode==='local'){J=n;nkd=false;$('jm').textContent=ls('mantra-nick',n)?'名字已记住。':'这个浏览器记不住名字。';bshow();return}try{await post(n);J=n;nkd=false;$('jm').textContent='已上榜。';bshow();draw()}catch(e){$('jm').textContent='没保存到，请再按一次。'}};
 $('jl').onclick=async()=>{if(mode==='local'){J='';ls('mantra-nick',null);$('nk').value='';$('rm').textContent='已退出，你的个人记录还在。';bshow();return}try{await bdb.doc('board/'+me).delete();J='';$('nk').value='';nkd=false;$('rm').textContent='已退出，你的个人记录还在。';bshow()}catch(e){$('rm').textContent='没成功，请再按一次。'}};
@@ -241,11 +244,11 @@ async function boot(){
  const known=ls(CF)==='1',W=known?90000:12000,slow=setTimeout(()=>ready||stat('还在连接，请稍候'),6000);
  const use=n=>late(window.claude?.use?.(n),W),[d,u]=await Promise.all([use('db'),use('user')]);
  const [id,can]=u?await Promise.all([late(u.id(),W),late(u.can('data.write'),W)]):[null,null];own=u?(await late(u.isOwner?.(),W))===true:false;
- if(d){bdb=d;me=id||'';d.collection('board').onSnapshot(q=>{if(q.metadata?.fromCache)return;R=q.docs.map(x=>({id:x.id,...x.data()}));if(mode!=='local'){const w=R.find(x=>x.id===me);J=w?String(w.n||''):'';draw()}if(J&&!nkd)$('nk').value=J;bshow()},()=>{R=null;$('bs').textContent='排行榜读取失败，请重开。'})}
+ if(d){bdb=d;me=id||'';d.collection('board').onSnapshot(q=>{if(q.metadata?.fromCache)return;R=q.docs.map(x=>({id:x.id,...x.data()}));if(mode!=='local'){const w=R.find(x=>x.id===me);J=w?String(w.n||''):'';draw();lift()}if(J&&!nkd)$('nk').value=J;bshow()},()=>{R=null;$('bs').textContent='排行榜读取失败，请重开。'})}
  if(!d||!id||can===false){clearTimeout(slow);if(known&&can!==false){stat('连不上云端，请稍后重开');return}goLocal();return}
  db=d;root='data/users/'+id;const C=db.collection(root+'/lists/months'),A=db.doc(root+'/settings');let hasC=false;
  for(;;){try{const [q,s]=await Promise.all([C.get(),A.get()]);if(!q.metadata?.fromCache&&!s.metadata?.fromCache){take(q);hasC=s.exists;setc(s);break}}catch(e){stat('读取失败，重试中')}await nap(2000)}
- clearTimeout(slow);mode='cloud';ready=true;stat('已同步');draw();bshow();fresh();wake();
+ clearTimeout(slow);mode='cloud';ready=true;stat('已同步');draw();bshow();lift();fresh();wake();
  const o=unpack(ls(LS));if(o){try{for(const m of merge(o))dirty.add(m);if(!hasC){useCfg(o.cfg);await store('/settings',{...cfg})}await flush();if(mode==='cloud'&&!dirty.size)ls(LS,null)}catch(e){}draw()}
  if(mode!=='cloud')return;
  C.onSnapshot(q=>{if(mode==='cloud'&&!q.metadata?.fromCache){take(q);draw()}},()=>stat('同步中断，请重开'));
@@ -260,4 +263,4 @@ form();draw();const start=d=>{if(d&&'fs' in d){edited=true;$('set').open=true;fo
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 boot();
 }
-</script><script src="lang.js?v=2"></script></body></html>
+</script><script src="lang.js?v=3"></script></body></html>
