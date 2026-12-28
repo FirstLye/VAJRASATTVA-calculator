@@ -30,7 +30,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 #tap b{display:block;font-size:64px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
 #tap span{display:block;font-size:14px;line-height:1.35;color:var(--soft);margin:6px 10px 0}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#how{background:var(--card);border-radius:14px;padding:4px 16px;margin-top:12px}#how summary{font-size:16px;line-height:44px}#how ol{margin:4px 0 12px;padding-left:1.3em}#how li{margin-bottom:10px}#how>p{margin-bottom:10px}
+.gd{background:var(--card);border-radius:14px;padding:4px 16px;margin-top:12px}.gd summary{font-size:16px;line-height:1.5;padding:10px 0}.gd ol{margin:4px 0 12px;padding-left:1.3em}.gd li{margin-bottom:10px}.gd>p{margin-bottom:10px}
 #py{display:flex;gap:4px;width:max-content;max-width:100%;background:var(--card);border-radius:12px;padding:4px;margin-top:20px}#py button{min-height:40px;padding:4px 14px;border-radius:9px;background:none;font-size:15px}#py [aria-pressed=true]{background:var(--off);font-weight:700}
 #sm{text-align:center;font-size:clamp(20px,6.2vw,26px);line-height:1.25;font-weight:900;margin-bottom:12px}
 #long{display:block;width:100%;margin-top:10px;padding:14px 16px;text-align:start;border-radius:16px;touch-action:manipulation;user-select:none;-webkit-user-select:none;opacity:1}#long:active:not(:disabled){transform:scale(.99)}
@@ -46,9 +46,10 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 <button id="back" class="pri" style="width:100%;margin-top:12px" hidden>回到今天</button>
 <a id="tip" href="#ios" hidden><span>iPhone 要先加到主屏幕，才收得到提醒</span><span style="flex:none">看步骤</span></a>
 <div id="mv" hidden><b>把之前的记录搬过来</b><p class="soft">刚才已经复制了你的记录。在下面的框里长按，选「粘贴」（Paste），再按「搬过来」。</p><textarea id="mb" rows="2" aria-label="备份码" style="margin-top:8px"></textarea><button id="mg" class="pri">搬过来</button><button id="ms">我是第一次用，不用搬</button><p id="mm" class="soft" role="status" style="margin-top:8px"></p></div>
-<details id="how"><summary>念之前，先看四种对治力</summary><ol><li><b>依止力</b><p>皈依三宝，发菩提心。想着自己是为了一切有情众生而修。</p></li><li><b>追悔力</b><p>回想自己造过的恶业，生起强烈的追悔心，想要立即净除。</p></li><li><b>对治力</b><p>观想头顶上方莲花月轮座上，安住着身色洁白的金刚萨埵，右手于心间持金刚杵，左手持铃置于左大腿上。持咒时，白色甘露从金刚萨埵流下，净除一切罪障。</p></li><li><b>遮止力</b><p>能断除的恶行，誓愿永不再犯。还难断除的，誓愿一天、一小时，乃至几秒钟之内不再造作。</p></li></ol><p><b>念完后</b></p><p>深信罪障已得净除，金刚萨埵化为光明融入自身，再把功德回向给一切有情。</p><p class="soft">摘要自《金刚萨埵简修法》，梭巴仁波切传授，大同文教翻译小组中译。完整修法请看原文，并依上师指导。</p></details>
+<details id="vow" class="gd"><summary>上师的每日功课指引</summary><p><b>每天至少选一项</b></p><p>（一）短咒 28 遍，或（二）百字明咒 21 遍。适用于已领受金刚萨埵灌顶的法友。</p><p><b>修十万遍百字明咒加行</b></p><p>每天至少念一遍百字明咒，不中断，直到圆满十万遍。</p><p><b>最重要的是</b></p><p>依自己的能力与因缘，尽心尽力。尽自己最大的努力，就是最好的修持。</p><p class="soft">依格西天津梭巴法师（Geshe Tenzin Zopa）的开示。</p></details>
+<details id="how" class="gd"><summary>念之前，先看四种对治力</summary><ol><li><b>依止力</b><p>皈依三宝，发菩提心。想着自己是为了一切有情众生而修。</p></li><li><b>追悔力</b><p>回想自己造过的恶业，生起强烈的追悔心，想要立即净除。</p></li><li><b>对治力</b><p>观想头顶上方莲花月轮座上，安住着身色洁白的金刚萨埵，右手于心间持金刚杵，左手持铃置于左大腿上。持咒时，白色甘露从金刚萨埵流下，净除一切罪障。</p></li><li><b>遮止力</b><p>能断除的恶行，誓愿永不再犯。还难断除的，誓愿一天、一小时，乃至几秒钟之内不再造作。</p></li></ol><p><b>念完后</b></p><p>深信罪障已得净除，金刚萨埵化为光明融入自身，再把功德回向给一切有情。</p><p class="soft">摘要自《金刚萨埵简修法》，梭巴仁波切传授，大同文教翻译小组中译。完整修法请看原文，并依上师指导。</p></details>
 <div id="ring"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><button id="tap" disabled aria-label="短咒加一次"><b id="n">0</b><span id="sub">短咒 · 念一次点一下</span></button></div>
-<p id="sm" class="nt">OM BENZA SATTO HUM</p>
+<p id="sm" class="nt">OM BENZA SATTO HUM</p><p class="soft" style="text-align:center">也可以念 OM VAJRASATTVA HUM</p>
 <div class="row"><button id="fill" disabled>一次记满</button><button id="undo" disabled>短咒退回一次</button></div>
 <div id="py" role="group" aria-label="长咒读音"><button data-py="0" aria-pressed="true">罗马音</button><button data-py="1" aria-pressed="false">汉语拼音</button></div>
 <button id="long" disabled><span class="lh"><span id="ln">百字明咒</span><b id="lc"></b></span><span id="lt" class="nt"><span id="la">OM VAJRASATTVA SAMAYA MANUPALAYA<br>VAJRASATTVA TVENOPATISHTHA<br>DRIDHO ME BHAVA<br>SUTOKHYO ME BHAVA<br>SUPOKHYO ME BHAVA<br>ANURAKTO ME BHAVA<br>SARVA SIDDHI ME PRAYACCHA<br>SARVA KARMA SU CHAME<br>CHITTAM SHRIYAM KURU HUM<br>HA HA HA HA HO<br>BHAGAVAN SARVA TATHAGATA<br>VAJRA MAME MUNCHA<br>VAJRA BHAVA MAHA SAMAYA SATTVA<br>AH HUM PHAT</span><span id="lp" hidden>Weng ban za sa duo sa ma ya ma nu ba la ya<br>Ban za sa duo die nuo ba di cha<br>Zhi duo mei ba wa<br>Su duo ka you mei ba wa<br>Su bo ka you mei ba wa<br>A nu re duo mei ba wa<br>Sa er wa xi di mei zha ya cha<br>Sa er wa ga ma su za mei<br>Ji dang xi li yang gu lu hong<br>Ha ha ha ha huo<br>Ba ga wan sa er wa da ta ga da<br>Ban za ma mei men za<br>Ban za ba wa ma ha sa ma ya sa duo a hong pei</span></span><span class="lf">念完一遍，点一下 +1</span></button>
@@ -61,7 +62,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 
 
 <style>
-#tot{font-size:48px;line-height:1.05;font-weight:900;font-variant-numeric:tabular-nums}
+#tot,.big{font-size:48px;line-height:1.05;font-weight:900;font-variant-numeric:tabular-nums}
 .bar{height:14px;border-radius:7px;background:var(--off);overflow:hidden;margin:12px 0 8px}.bar i{display:block;height:100%;background:var(--acc)}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.facts b{display:block;font-size:22px;line-height:1.3}
 #sp div{display:grid;grid-template-columns:86px 1fr 74px;gap:10px;align-items:center;padding:6px 0}#sp .bar{margin:0}#sp span:last-child{text-align:end}
@@ -80,7 +81,8 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 <p id="adr" class="soft" style="margin-top:10px" hidden>请用 Chrome 打开这页，按「开启手机通知」，再选「允许」。</p>
 <p id="rn" class="soft" role="status" style="margin-top:10px"></p></section>
 <section><p class="soft">短咒累计</p><p id="tot">0</p><div class="bar"><i id="pct" style="width:0"></i></div><p class="soft" id="left"></p>
-<div class="facts"><p><b id="streak">–</b><span class="soft">连续天数</span></p><p><b id="days">–</b><span class="soft">圆满天数</span></p><p><b id="ltot">–</b><span class="soft">长咒累计</span></p></div></section>
+<div class="facts"><p><b id="streak">–</b><span class="soft">连续天数</span></p><p><b id="days">–</b><span class="soft">圆满天数</span></p></div></section>
+<section><p class="soft">百字明咒累计</p><p id="ltot" class="big">0</p><div class="bar"><i id="lpct" style="width:0"></i></div><p class="soft" id="lleft"></p></section>
 <style>
 #mil{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}#mil button{padding:0 0 8px;overflow:hidden;color:#fff;text-align:center;display:flex;flex-direction:column}#mil svg{width:100%;aspect-ratio:640/845;display:block}#mil b{font-variant-numeric:tabular-nums;line-height:1.3}#mil small{font-size:13px;line-height:1.3}
 #mil .no{background:var(--card);color:var(--soft);cursor:default;opacity:1}#mil .no svg{fill:var(--off)}
@@ -121,7 +123,8 @@ const key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),today=()
 const cfg={s:'短咒',l:'百字明咒',d:28,e:1,t:100000,b:0},F={fs:'s',fl:'l',fd:'d',fe:'e',ft:'t',fb:'b'};
 let M={},sel=null,view=today().slice(0,7),db=null,ready=false,edited=false,timer=0,busy=false;const dirty=new Set();
 const cur=()=>sel||today(),get=k=>(M[k.slice(0,7)]||{})[k.slice(8)]||[0,0];
-const full=v=>v[0]>=cfg.d&&v[1]>=cfg.e;
+/* 上师指引：短咒 28 遍，或百字明咒 21 遍，做到一项就是当天圆满 */
+const full=v=>v[0]>=cfg.d||v[1]>=21;
 function put(k,v){const m=k.slice(0,7);M[m]={...M[m],[k.slice(8)]:v};dirty.add(m);stat('保存中…');clearTimeout(timer);timer=setTimeout(flush,500);draw()}
 const LS='mantra-v1',CF='mantra-cloud';let mode='',root='',bdb=null,me='',J='',R=null,nkd=false;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(e){return v===undefined?null:false}};
@@ -152,7 +155,7 @@ function streak(){let c=new Date(),n=0;if(!full(get(key(c))))c.setDate(c.getDate
 function draw(){
  const k=cur(),v=get(k),g=cfg.d,N=Math.min(g,108),r=v[0]?((v[0]-1)%g)+1:0;
  const [y,mo,da]=k.split('-').map(Number);$('day').textContent=(sel&&sel!==today()?'补记 ':'今天 ')+mo+' 月 '+da+' 日';
- $('n').textContent=v[0];$('sub').textContent=v[0]>=g?cfg.s+' · 今天圆满':cfg.s+' · 还差 '+(g-v[0])+' 次';if(sel&&v[0]>=g)$('sub').textContent=cfg.s+' · '+g+' 次圆满';
+ $('n').textContent=v[0];$('sub').textContent=full(v)?cfg.s+' · 今天圆满':cfg.s+' · 还差 '+(g-v[0])+' 次';if(sel&&v[0]>=g)$('sub').textContent=cfg.s+' · '+g+' 次圆满';
  const R=N>60?1.9:N>36?3.6:6;$('ring').firstElementChild.innerHTML=Array.from({length:N},(_,i)=>{const a=i/N*2*Math.PI-Math.PI/2;return `<circle cx="${100+88*Math.cos(a)}" cy="${100+88*Math.sin(a)}" r="${R}" class="${i<Math.floor(r/g*N+1e-9)?'on':''}"/>`}).join('');
  $('ln').textContent=cfg.l;$('lc').textContent=v[1]+' / '+cfg.e;$('long').classList.toggle('done',v[1]>=cfg.e);
  $('fill').textContent='记满 '+g+' 次';$('back').hidden=!sel;
@@ -162,7 +165,7 @@ function draw(){
  const need=Math.ceil(left/g),fin=new Date();fin.setDate(fin.getDate()+need);
  $('left').textContent=left?`目标 ${fmt(cfg.t)}，还剩 ${fmt(left)}。每天 ${g} 次，约 ${fin.getFullYear()} 年 ${fin.getMonth()+1} 月圆满。`:`${fmt(cfg.t)} 次已圆满。`;
  const st=streak();
- $('streak').textContent=st;$('wl').textContent=J?'欢迎，'+J:'欢迎来到金刚萨埵共修';$('jw').hidden=!(ready&&mode==='cloud'&&R&&!J&&S>0);$('jw').textContent='你的 '+fmt(S)+' 次还没上榜。在下面写上名字，就会算进去。';$('days').textContent=D;$('ltot').textContent=fmt(L);
+ $('streak').textContent=st;$('wl').textContent=J?'欢迎，'+J:'欢迎来到金刚萨埵共修';$('jw').hidden=!(ready&&mode==='cloud'&&R&&!J&&S>0);$('jw').textContent='你的 '+fmt(S)+' 次还没上榜。在下面写上名字，就会算进去。';$('days').textContent=D;$('ltot').textContent=fmt(L);$('lpct').style.width=Math.min(100,L/1e5*100)+'%';$('lleft').textContent=L<1e5?'十万遍加行，还剩 '+fmt(1e5-L)+' 遍。每天至少念一遍，不中断。':'十万遍百字明咒已圆满。';
  const nxt=MS.find(x=>!at[x[0]]);$('mn').textContent=nxt?`下一张「${nxt[1]}」：${fmt(nxt[0])} 次，还差 ${fmt(nxt[0]-S)} 次。`:'十一张全部圆满。';
  const sg=JSON.stringify(at);if(sg!==msig){msig=sg;$('mil').innerHTML=MS.map((x,i)=>at[x[0]]?`<button data-i="${i}"><svg viewBox="0 0 640 845" aria-hidden="true">${IMG(i)}</svg><b>${fmt(x[0])}</b><small>${x[1]}</small></button>`:`<button class="no" disabled><svg viewBox="-30 -59 180 238" aria-hidden="true">${LOT(8)}</svg><b>${fmt(x[0])}</b><small>${x[1]}</small></button>`).join('');$('mil').querySelectorAll('[data-i]').forEach(e=>look(e,+e.dataset.i))}
  $('sts').innerHTML=ST.map(x=>`<span class="${best>=x?'got':''}">${x} 天</span>`).join('');
@@ -263,4 +266,4 @@ form();draw();const start=d=>{if(d&&'fs' in d){edited=true;$('set').open=true;fo
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 boot();
 }
-</script><script src="lang.js?v=3"></script></body></html>
+</script><script src="lang.js?v=4"></script></body></html>
