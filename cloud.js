@@ -33,7 +33,7 @@ if ('serviceWorker' in navigator && 'PushManager' in window) {
   let last = '';
   window.PUSH = {
     load: async () => (await (await boot).row.get()).val(),
-    enable: async times => { const { t, reg } = await token(); last = t; await put(t, times); try { await reg.showNotification('通知开启成功', { body: '每天 ' + [...times].sort().join('、') + ' 会提醒你念咒。', icon: 'icon.png', tag: 'homework-on' }) } catch (e) {} },
+    enable: async times => { const { t, reg } = await token(); last = t; await put(t, times); try { const en = window.LANG?.() === 'en', tt = [...times].sort(); await reg.showNotification(en ? 'Notifications are on' : '通知开启成功', { body: en ? 'You will be reminded daily at ' + tt.join(', ') + '.' : '每天 ' + tt.join('、') + ' 会提醒你念咒。', icon: 'icon.png', tag: 'homework-on' }) } catch (e) {} },
     save: async times => { if (!last) last = (await token()).t; await put(last, times) },
     refresh: async times => { last = (await token()).t; await put(last, times) },
     disable: async () => { await (await boot).row.remove(); try { await firebase.messaging().deleteToken() } catch (e) {} last = '' }
