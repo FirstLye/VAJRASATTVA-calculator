@@ -214,10 +214,12 @@ const cap=x=>Number.isFinite(+x)?Math.max(0,Math.floor(+x)):0;
 const hid=n=>'m-'+[...new TextEncoder().encode(n)].map(x=>x.toString(16).padStart(2,'0')).join('');let own=false,arm='';
 const mine=()=>{const v=get(today());const t=sum();return{n:J,S:t.S,L:t.L,st:streak(),d:today(),v:v[0],ok:full(v)}};
 /* 名字不能重复：大小写、空格、全半角不同也算一样。从备份码搬过来的本人可以沿用旧名字 */
-const same=n=>String(n||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase();
+/* 繁体和简体写法也算同一个名字，例如「覺和」「觉和」 */
+const TS=Object.fromEntries('覺觉 學学 淨净 蓮莲 寶宝 聖圣 靜静 圓圆 滿满 證证 緣缘 龍龙 華华 蘭兰 麗丽 鳳凤 國国 偉伟 強强 陳陈 黃黄 張张 劉刘 楊杨 趙赵 吳吴 鄭郑 葉叶 蘇苏 盧卢 鄧邓 馮冯 許许 蔣蒋 賴赖 鍾钟 鐘钟 溫温 謝谢 羅罗 蕭萧 顏颜 莊庄 簡简 連连 馬马 魯鲁 韓韩 譚谭 陸陆 嚴严 賢贤 義义 禮礼 愛爱 傑杰 億亿 銘铭 錦锦 銀银 瑩莹 瓊琼 潔洁 嬌娇 嫻娴 婭娅 媽妈 師师 傳传 樂乐 歡欢 願愿 還还 無无 為为 雲云 電电 風风 飛飞 鵬鹏 鶴鹤 鴻鸿 魚鱼 鮮鲜 麥麦 黨党 齊齐 齡龄 輝辉 煒炜 燦灿 燁烨 熾炽 爍烁 獻献 現现 瑋玮 環环 璽玺 畫画 當当 發发 盡尽 盤盘 禪禅 禎祯 祿禄 稱称 穎颖 積积 穩稳 競竞 筆笔 節节 範范 紀纪 約约 紅红 紋纹 純纯 紹绍 終终 結结 絲丝 經经 綠绿 維维 綺绮 綵彩 線线 縣县 織织 繼继 續续 纓缨 罷罢 聰聪 聯联 聲声 職职 脈脉 臨临 舊旧 艷艳 藝艺 藍蓝 藥药 蘊蕴 號号 術术 衛卫 袞衮 補补 親亲 觀观 記记 訓训 詠咏 詩诗 詳详 誠诚 語语 說说 誼谊 調调 諾诺 謙谦 講讲 識识 護护 讓让 豐丰 貝贝 財财 貞贞 貴贵 賀贺 資资 賓宾 贊赞 軍军 軒轩 輪轮 農农 達达 運运 過过 進进 遠远 適适 選选 鄉乡 醫医 釋释 鈞钧 鈴铃 鋒锋 錢钱 鎮镇 鏡镜 長长 門门 開开 閒闲 間间 閔闵 關关 陽阳 陰阴 隨随 際际 險险 雙双 雜杂 難难 靈灵 韻韵 順顺 頌颂 預预 領领 頭头 題题 顯显 飯饭 養养 駿骏 騰腾 驊骅 驗验 體体 齋斋 龐庞 來来 倫伦 個个 們们 倉仓 備备 儀仪 優优 兒儿 兩两 凱凯 則则 剛刚 創创 勁劲 動动 勝胜 勞劳 勳勋 勵励 區区 協协 單单 卻却 參参 員员 問问 啟启 喬乔 嘯啸 園园 圖图 團团 堅坚 報报 場场 塵尘 壽寿 夢梦 夾夹 奮奋 婦妇 嬰婴 孫孙 寧宁 實实 寬宽 將将 專专 尋寻 對对 導导 島岛 嶺岭 巖岩 幫帮 幹干 庫库 廣广 廬庐 彌弥 彥彦 後后 從从 復复 恆恒 惡恶 慶庆 憐怜 憶忆 應应 懷怀 戰战 採采 掃扫 揚扬 換换 據据 擇择 擔担 攝摄 時时 晉晋 晝昼 暉晖 曉晓 會会 東东 條条 棟栋 業业 極极 榮荣 構构 樹树 橋桥 機机 檢检 權权 歲岁 歸归 殺杀 毀毁 氣气 決决 沖冲 沒没 況况 淚泪 淵渊 淺浅 渾浑 測测 湯汤 溝沟 滅灭 漢汉 潤润 濟济 濤涛 瀾澜 灣湾 點点 煉炼 煙烟 燈灯 爐炉 爺爷 牽牵 獨独 獲获'.split(' ').map(x=>[...x]));
+const same=n=>[...String(n||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase()].map(c=>TS[c]||c).join('');
 /* 27 日搬过记录的旧用户，旧备份码里没有名字，让他们沿用一次 */
 const old=()=>!J&&ls('mantra-moved')==='1'&&!!(M['2026-12']||{})['27'];
-const taken=n=>same(n)!==same(J)&&!old()&&same(n)!==ls('mantra-mine')&&(R||[]).some(x=>x.id!==me&&same(x.n)===same(n));
+const taken=n=>same(n)!==same(J)&&!old()&&same(n)!==same(ls('mantra-mine'))&&(R||[]).some(x=>x.id!==me&&same(x.n)===same(n));
 const mineName=o=>{if(typeof o.n==='string'&&same(o.n))ls('mantra-mine',same(o.n))};
 function bshow(){const loc=mode==='local';$('jb').textContent=J?'更新名字':'写上名字，一起精进';$('jl').hidden=!J;$('ow').hidden=!own;if(!R&&!loc)return;
  const L=(R||[]).filter(x=>!(loc&&J&&x.id===hid(J)));if(loc&&J)L.push({id:'me',...mine()});
