@@ -221,8 +221,11 @@ const same=n=>[...String(n||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase
 const old=()=>!J&&ls('mantra-moved')==='1'&&!!(M['2026-12']||{})['27'];
 const taken=n=>same(n)!==same(J)&&!old()&&same(n)!==same(ls('mantra-mine'))&&(R||[]).some(x=>x.id!==me&&same(x.n)===same(n));
 const mineName=o=>{if(typeof o.n==='string'&&same(o.n))ls('mantra-mine',same(o.n))};
+/* 合并两个账号：旧账号 from 在 day 那天念的 add 次，算进新账号 to。本人下次打开时写进自己的记录；在那之前先在榜上加给大家看 */
+const JOIN=[{to:'IGZESIUkP0fqWqFzqQmjtIeNffs2',from:'20Ma94w5D6Ur7nf88vsM08urmK22',day:'2026-12-28',add:28,at:56}];
+const joinMe=()=>{for(const j of JOIN)if(j.to===me){const v=get(j.day);if(v[0]<j.add)put(j.day,[v[0]+j.add,v[1]])}};
 function bshow(){const loc=mode==='local';$('jb').textContent=J?'更新名字':'写上名字，一起精进';$('jl').hidden=!J;$('ow').hidden=!own;if(!R&&!loc)return;
- const L=(R||[]).filter(x=>!(loc&&J&&x.id===hid(J)));if(loc&&J)L.push({id:'me',...mine()});
+ const L=(R||[]).filter(x=>!(loc&&J&&x.id===hid(J))&&!JOIN.some(j=>j.from===x.id)).map(x=>{const j=JOIN.find(j=>j.to===x.id&&x.S===j.at);return j?{...x,S:x.S+j.add}:x});if(loc&&J)L.push({id:'me',...mine()});
  L.sort((a,b)=>cap(b.S)-cap(a.S));{const seen=new Map();for(let i=0;i<L.length;i++){const k=same(L[i].n),p=seen.get(k);if(p===undefined)seen.set(k,i);else{if(L[i].id===me)L[p]={...L[p],id:me};L.splice(i--,1)}}}
  $('bs').textContent=loc?(!J?'现在连不上云端，次数先存在这台手机。':'现在连不上云端，次数先存在这台手机，下次连上会自动上榜。')+'':L.length?L.length+' 人一起精进，今天圆满 '+L.filter(x=>x.d===today()&&x.ok===true).length+' 人。排名看短咒。打开这页的人都看得到这个榜。':'还没有人加入，你来做第一个。';
  $('brd').replaceChildren(...L.map((x,i)=>{const e=document.createElement('div'),t=x.d===today(),me1=x.id==='me'||(!loc&&x.id===me),add=(g,s,c)=>{const n=document.createElement(g);n.textContent=s;n.className=c||'';e.append(n);return n};if(t&&x.ok===true)e.className='done';
@@ -253,7 +256,7 @@ async function boot(){
  if(!d||!id||can===false){clearTimeout(slow);if(known&&can!==false){stat('连不上云端，请稍后重开');return}goLocal();return}
  db=d;root='data/users/'+id;const C=db.collection(root+'/lists/months'),A=db.doc(root+'/settings');let hasC=false;
  for(;;){try{const [q,s]=await Promise.all([C.get(),A.get()]);if(!q.metadata?.fromCache&&!s.metadata?.fromCache){take(q);hasC=s.exists;setc(s);break}}catch(e){stat('读取失败，重试中')}await nap(2000)}
- clearTimeout(slow);mode='cloud';ready=true;stat('已同步');draw();bshow();lift();fresh();wake();
+ clearTimeout(slow);mode='cloud';ready=true;stat('已同步');joinMe();draw();bshow();lift();fresh();wake();
  const o=unpack(ls(LS));if(o){try{for(const m of merge(o))dirty.add(m);if(!hasC){useCfg(o.cfg);await store('/settings',{...cfg})}await flush();if(mode==='cloud'&&!dirty.size)ls(LS,null)}catch(e){}draw()}
  if(mode!=='cloud')return;
  C.onSnapshot(q=>{if(mode==='cloud'&&!q.metadata?.fromCache){take(q);draw()}},()=>stat('同步中断，请重开'));
