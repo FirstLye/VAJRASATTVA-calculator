@@ -30,7 +30,9 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 #tap b{display:block;font-size:64px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
 #tap span{display:block;font-size:14px;line-height:1.35;color:var(--soft);margin:6px 10px 0}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gd{background:var(--card);border-radius:14px;padding:4px 16px;margin-top:12px}.gd summary{font-size:16px;line-height:1.5;padding:10px 0}.gd ol{margin:4px 0 12px;padding-left:1.3em}.gd li{margin-bottom:10px}.gd>p{margin-bottom:10px}
+.gd{background:var(--card);border-radius:14px;padding:4px 16px;margin-top:12px}.gd summary{font-size:16px;line-height:1.5;padding:10px 0}.gd ol{margin:4px 0 12px;padding-left:1.3em}.gd li{margin-bottom:10px}.gd>p{margin-bottom:10px}.gd details{border-top:1px solid var(--off)}.gd details>summary{font-size:16px;padding:12px 0;font-weight:400}.gd details[open]>summary{font-weight:700}.gd details>p{margin-bottom:10px}
+#who{background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:12px 14px;margin-top:12px}#who button{width:100%;margin-top:10px;background:var(--off)}
+#lk{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:14px}#lk.go{box-shadow:inset 0 0 0 2px var(--acc)}#lk h3{margin:0 0 6px;font-size:18px}#lk .btn,#lk button{width:100%;margin-top:10px;min-height:48px}#lk button:not(.pri){background:var(--off)}#lk summary{padding:10px 0 4px;font-size:16px}#lk details{margin-top:10px;border-top:1px solid var(--off)}#lk input{width:100%}
 #py{display:flex;gap:4px;width:max-content;max-width:100%;background:var(--card);border-radius:12px;padding:4px;margin-top:20px}#py button{min-height:40px;padding:4px 14px;border-radius:9px;background:none;font-size:15px}#py [aria-pressed=true]{background:var(--off);font-weight:700}
 #sm{text-align:center;font-size:clamp(20px,6.2vw,26px);line-height:1.25;font-weight:900;margin-bottom:12px}
 #long{display:block;width:100%;margin-top:10px;padding:14px 16px;text-align:start;border-radius:16px;touch-action:manipulation;user-select:none;-webkit-user-select:none;opacity:1}#long:active:not(:disabled){transform:scale(.99)}
@@ -42,12 +44,12 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 <div id="lg" class="nt" role="group" aria-label="语言 Language"><button data-lang="zh" aria-pressed="true">华语</button><button data-lang="en" aria-pressed="false">English</button></div>
 <h1 id="wl">欢迎来到金刚萨埵共修</h1><p class="soft" id="ws">以四种对治力净除罪障</p>
 <header><h2 id="day">今天</h2><span class="soft" id="stat" role="status">读取中…</span></header>
+<div id="who" hidden><p></p><button>回到我自己的账号</button></div>
 <p id="loc" class="soft" style="background:var(--card);border-radius:12px;padding:10px 14px;margin-top:12px" hidden></p>
 <button id="back" class="pri" style="width:100%;margin-top:12px" hidden>回到今天</button>
 <a id="tip" href="#ios" hidden><span>iPhone 要先加到主屏幕，才收得到提醒</span><span style="flex:none">看步骤</span></a>
 <div id="mv" hidden><b>把之前的记录搬过来</b><p class="soft">刚才已经复制了你的记录。在下面的框里长按，选「粘贴」（Paste），再按「搬过来」。</p><textarea id="mb" rows="2" aria-label="备份码" style="margin-top:8px"></textarea><button id="mg" class="pri">搬过来</button><button id="ms">我是第一次用，不用搬</button><p id="mm" class="soft" role="status" style="margin-top:8px"></p></div>
-<details id="vow" class="gd"><summary>上师的每日功课指引</summary><p><b>每天至少选一项</b></p><p>（一）短咒 28 遍，或（二）百字明咒 21 遍。适用于已领受金刚萨埵灌顶的法友。</p><p><b>修十万遍百字明咒加行</b></p><p>每天至少念一遍百字明咒，不中断，直到圆满十万遍。</p><p><b>最重要的是</b></p><p>依自己的能力与因缘，尽心尽力。尽自己最大的努力，就是最好的修持。</p><p class="soft">依格西天津梭巴法师（Geshe Tenzin Zopa）的开示。</p></details>
-<details id="how" class="gd"><summary>念之前，先看四种对治力</summary><ol><li><b>依止力</b><p>皈依三宝，发菩提心。想着自己是为了一切有情众生而修。</p></li><li><b>追悔力</b><p>回想自己造过的恶业，生起强烈的追悔心，想要立即净除。</p></li><li><b>对治力</b><p>观想头顶上方莲花月轮座上，安住着身色洁白的金刚萨埵，右手于心间持金刚杵，左手持铃置于左大腿上。持咒时，白色甘露从金刚萨埵流下，净除一切罪障。</p></li><li><b>遮止力</b><p>能断除的恶行，誓愿永不再犯。还难断除的，誓愿一天、一小时，乃至几秒钟之内不再造作。</p></li></ol><p><b>念完后</b></p><p>深信罪障已得净除，金刚萨埵化为光明融入自身，再把功德回向给一切有情。</p><p class="soft">摘要自《金刚萨埵简修法》，梭巴仁波切传授，大同文教翻译小组中译。完整修法请看原文，并依上师指导。</p></details>
+<details id="dh" class="gd"><summary>师父开示</summary><details><summary>每天的功课怎么选</summary><p><b>每天至少选一项</b></p><p>（一）短咒 28 遍，或（二）百字明咒 21 遍。适用于已领受金刚萨埵灌顶的法友。</p><p><b>修十万遍百字明咒加行</b></p><p>每天至少念一遍百字明咒，不中断，直到圆满十万遍。</p><p><b>最重要的是</b></p><p>依自己的能力与因缘，尽心尽力。尽自己最大的努力，就是最好的修持。</p><p class="soft">依格西天津梭巴法师（Geshe Tenzin Zopa）的开示。</p></details><details><summary>念之前：四种对治力</summary><ol><li><b>依止力</b><p>皈依三宝，发菩提心。想着自己是为了一切有情众生而修。</p></li><li><b>追悔力</b><p>回想自己造过的恶业，生起强烈的追悔心，想要立即净除。</p></li><li><b>对治力</b><p>观想头顶上方莲花月轮座上，安住着身色洁白的金刚萨埵，右手于心间持金刚杵，左手持铃置于左大腿上。持咒时，白色甘露从金刚萨埵流下，净除一切罪障。</p></li><li><b>遮止力</b><p>能断除的恶行，誓愿永不再犯。还难断除的，誓愿一天、一小时，乃至几秒钟之内不再造作。</p></li></ol><p><b>念完后</b></p><p>深信罪障已得净除，金刚萨埵化为光明融入自身，再把功德回向给一切有情。</p><p class="soft">摘要自《金刚萨埵简修法》，梭巴仁波切传授，大同文教翻译小组中译。完整修法请看原文，并依上师指导。</p></details><details><summary>念的时候：三种观修</summary><ol><li><b>由上往下</b><p>观想白色甘露从金刚萨埵流入自己身中，像强力的水流，把罪障从身体下方冲洗出去。</p></li><li><b>由下往上</b><p>观想甘露从下方慢慢充满全身，罪障像油浮在水面，一路上升，从头顶溢出。</p></li><li><b>刹那净除</b><p>观想金刚萨埵心间放出光明，照到头顶的那一刻，罪障立刻消失，就像暗室里点亮一盏灯。</p></li></ol><p>三种都修可以，只选最适合自己的一种也可以。</p><p class="soft">摘要自《金刚萨埵简修法》，梭巴仁波切传授，大同文教翻译小组中译。完整修法请看原文，并依上师指导。</p></details><details><summary>为什么要每天净罪</summary><p>阿底峡尊者只要察觉自己犯了戒，哪怕正在骑马赶路，也会马上停下来，用四种对治力净除。</p><p>因为业有四种特性：恶业一定带来苦果；业会不断增长；净除了的恶业不再带来苦果；已经造下的业不会自己消失。</p><p>所以不要拖延，每天念，每天净除。</p><p class="soft">摘要自《金刚萨埵简修法》，梭巴仁波切传授，大同文教翻译小组中译。完整修法请看原文，并依上师指导。</p></details><details><summary>三个月金刚萨埵闭关</summary><p>若时间与因缘允许，可以进一步做三个月的严格闭关，独自闭关或参加团体闭关都可以。</p><p>尼泊尔柯盘寺（Kopan Monastery）和世界各地部分 FPMT 佛法中心，都有这样的闭关机会。</p><p class="soft">依格西天津梭巴法师（Geshe Tenzin Zopa）的开示。</p></details></details>
 <div id="ring"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><button id="tap" disabled aria-label="短咒加一次"><b id="n">0</b><span id="sub">短咒 · 念一次点一下</span></button></div>
 <p id="sm" class="nt">OM BENZA SATTO HUM</p><p class="soft" style="text-align:center">也可以念 OM VAJRASATTVA HUM</p>
 <div class="row"><button id="fill" disabled>已念 28 次 +28</button><button id="undo" disabled>短咒退回一次</button></div>
@@ -56,6 +58,8 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 <div class="row"><button id="l3" disabled>已念 3 遍 +3</button><button id="lu" disabled>长咒退回一遍</button></div>
 <section style="margin-top:26px"><h2>共修排行榜</h2><p class="soft" id="bs">读取中…</p>
 <div id="jn"><p id="jw" hidden></p><label>我的名字<input id="nk" maxlength="16" autocomplete="off" placeholder="例如：明"></label><button id="jb" class="pri" style="width:100%" disabled>写上名字，一起精进</button><button id="jl" style="width:100%;margin-top:8px" hidden>退出排行榜</button><p id="jm" class="soft" role="alert" style="margin-top:8px;color:var(--acc)"></p></div>
+<div id="lk" hidden><h3>我的专属链接</h3><p id="lt1"></p><button id="lm" class="pri">建立我的专属链接</button><a id="lw" class="btn" href="https://wa.me/" target="_blank" rel="noopener" hidden>把链接发给自己（WhatsApp）</a><button id="lp1" hidden>复制链接</button><p class="soft" id="ls1" role="status" style="margin-top:8px;overflow-wrap:anywhere"></p>
+<details id="eld"><summary>帮长辈建立一条</summary><p class="soft">写上他的名字，建立后用 WhatsApp 发给他。他点开就能念，不用做别的。</p><label>他的名字<input id="en" maxlength="16" autocomplete="off"></label><button id="eb" class="pri">建立他的专属链接</button><a id="ew" class="btn" href="https://wa.me/" target="_blank" rel="noopener" hidden>用 WhatsApp 发给他</a><button id="ec" hidden>复制他的链接</button><p class="soft" id="es" role="status" style="margin-top:8px;overflow-wrap:anywhere"></p></details></div>
 <div id="brd"></div>
 <a id="wa" class="btn" href="https://wa.me/" target="_blank" rel="noopener">发今日报告到 WhatsApp</a><button id="rp" style="width:100%;margin-top:8px" disabled>复制今日报告</button><p id="rm" class="soft" role="status" style="margin-top:8px;white-space:pre-line"></p>
 <details id="ow" hidden><summary>更新佛友的次数（只有你看得到）</summary><p class="soft">把群里的今日报告复制，全部贴在这里，一次可以贴很多人。</p><textarea id="im" rows="4" aria-label="佛友的今日报告"></textarea><button id="ib" class="pri" style="width:100%;margin-top:8px">更新排行榜</button><p id="ir" class="soft" role="status" style="margin-top:8px"></p></details></section>
@@ -115,7 +119,7 @@ label input{display:block;width:100%;min-height:46px;margin-top:4px;font-size:16
 <details id="bak"><summary>备份与恢复</summary><p class="soft">备份码可以把记录搬到另一台手机。把这页加到手机主屏幕，记录会更稳妥。</p><button id="bc" style="width:100%;margin-top:10px" disabled>复制备份码</button><label>贴上备份码<textarea id="bk" rows="3" style="display:block;width:100%;margin-top:4px;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--off);border-radius:10px;padding:8px 12px"></textarea></label><button id="br" style="width:100%" disabled>恢复记录</button><p id="bm" class="soft" role="status" style="margin-top:8px"></p></details></section>
 </main>
 <dialog id="cd" aria-labelledby="dt"><svg viewBox="0 0 120 120" role="img" aria-label="莲花"></svg><h2 id="dt"></h2><p id="dm"></p><p id="dg" class="soft"></p><button class="pri" id="dc">继续</button></dialog>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script><script src="config.js?v=3"></script><script src="cloud.js?v=5"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script><script src="config.js?v=3"></script><script src="cloud.js?v=6"></script>
 <script>
 {
 const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0'),fmt=n=>n.toLocaleString('en-US');
@@ -128,7 +132,7 @@ const full=v=>v[0]>=cfg.d||v[1]>=21;
 function put(k,v){const m=k.slice(0,7);M[m]={...M[m],[k.slice(8)]:v};dirty.add(m);stat('保存中…');clearTimeout(timer);timer=setTimeout(flush,500);draw()}
 const LS='mantra-v1',CF='mantra-cloud';let mode='',root='',bdb=null,me='',J='',R=null,nkd=false;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(e){return v===undefined?null:false}};
-const pack=()=>JSON.stringify({v:1,M,cfg,n:J,t:TT}),unpack=t=>{try{const o=JSON.parse(t);return o&&typeof o==='object'&&o.M&&typeof o.M==='object'?o:null}catch(e){return null}};
+const pack=()=>JSON.stringify({v:1,M,cfg,n:J,t:TT,...(window.LINK?.key&&!LINK.temp?{k:LINK.key}:{})}),unpack=t=>{try{const o=JSON.parse(t);return o&&typeof o==='object'&&o.M&&typeof o.M==='object'?o:null}catch(e){return null}};
 const num=x=>Number.isFinite(+x)?Math.min(1e6,Math.max(0,Math.floor(+x))):0;
 function merge(o){const ch=new Set();for(const m in o.M)if(/^\d{4}-(0[1-9]|1[0-2])$/.test(m))for(const d in o.M[m]){if(!/^(0[1-9]|[12]\d|3[01])$/.test(d))continue;const x=o.M[m][d]||[],v=(M[m]||{})[d]||[0,0],n=[Math.max(v[0],num(x[0])),Math.max(v[1],num(x[1]))];if(n[0]!==v[0]||n[1]!==v[1]){M[m]={...M[m],[d]:n};ch.add(m)}}return ch}
 function useCfg(o){if(!o)return;for(const f in cfg){const x=o[f];if(f==='s'||f==='l'){if(typeof x==='string'&&x.trim())cfg[f]=x.slice(0,20)}else if(Number.isFinite(x)&&x>=(f==='b'||f==='e'?0:1)&&x<=1e8)cfg[f]=Math.floor(x)}if(!edited)form()}
@@ -197,7 +201,7 @@ function times(){$('tl').replaceChildren(...TT.map((T,i)=>{const r=document.crea
  const fix=()=>{if(!t.value){t.value=TT[i];return}let [H,I]=t.value.split(':').map(Number);const n=p2(H)+':'+p2(Math.floor(I/5)*5);t.value=n;if(n===TT[i])return;if(TT.includes(n)){say(n+' 已经有了，请选别的时间。');t.value=TT[i];return}TT[i]=n;keep()};t.onblur=fix;
  x.textContent='×';x.setAttribute('aria-label','拿掉 '+T);x.disabled=TT.length<2;x.onclick=()=>{TT.splice(i,1);times();keep()};r.append(t,x);return r}));$('ta').disabled=TT.length>=12}
 $('ta').onclick=()=>{const o=['21:00','07:00','12:30','18:00','09:00','15:00','22:30','06:00','10:30','13:30','16:30','19:30'];TT.push(o.find(t=>!TT.includes(t))||'00:00');times();keep()};
-const WEB=IOS&&!APP;function bell(){$('pn').hidden=on||WEB;$('px').hidden=!on;$('ios').hidden=$('tip').hidden=!WEB;$('adr').hidden=on||!/Android/i.test(navigator.userAgent)}
+const WEB=IOS&&!APP;function bell(){$('pn').hidden=on||WEB;$('px').hidden=!on;$('ios').hidden=!WEB;$('tip').hidden=!WEB||!!window.LINK?.key;$('adr').hidden=on||!/Android/i.test(navigator.userAgent)}
 $('cy').onclick=async()=>{const t=pack();try{await navigator.clipboard.writeText(t);$('ic').textContent='已复制。接着做第 2 步，中间不要复制别的东西。'}catch(e){$('bak').open=true;$('bk').value=t;$('ic').textContent='请到最下面「备份与恢复」，手动复制框里的文字。'}};
 $('tip').onclick=e=>{e.preventDefault();$('ios').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('pn').onclick=async()=>{
@@ -211,7 +215,21 @@ navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.homework)card
 async function wake(){if(!window.PUSH)return;try{const v=await window.PUSH.load();if(!v)return;const l=v.h.split(',').filter(good);if(l.length){TT=l;ls('mantra-times',JSON.stringify(TT));times()}if('Notification' in window&&Notification.permission==='granted'){on=true;await window.PUSH.refresh(TT)}bell()}catch(e){}}
 function fresh(){if(IOS&&APP&&mode==='cloud'&&!ls('mantra-moved')&&!Object.keys(M).length)$('mv').hidden=false}
 $('ms').onclick=()=>{ls('mantra-moved','1');$('mv').hidden=true};
-$('mg').onclick=async()=>{const o=unpack($('mb').value.trim());if(!o){$('mm').textContent='这不是完整的记录。请回到 Safari，再按一次「复制我的记录」。';return}mineName(o);for(const m of merge(o))dirty.add(m);useCfg(o.cfg);if(typeof o.n==='string'&&o.n.trim()&&!J)$('nk').value=o.n.slice(0,16);if(Array.isArray(o.t)&&o.t.filter(good).length){TT=o.t.filter(good).slice(0,12);times();keep()}draw();try{await store('/settings',{...cfg});await flush();if(dirty.size)throw 0;if($('nk').value.trim()&&!J)$('jb').click();ls('mantra-moved','1');$('mv').hidden=true}catch(e){$('mm').textContent='没保存到，请再按一次。'}};
+$('mg').onclick=async()=>{const o=unpack($('mb').value.trim());if(!o){$('mm').textContent='这不是完整的记录。请回到 Safari，再按一次「复制我的记录」。';return}if(await adopt(o)){ls('mantra-moved','1');return}mineName(o);for(const m of merge(o))dirty.add(m);useCfg(o.cfg);if(typeof o.n==='string'&&o.n.trim()&&!J)$('nk').value=o.n.slice(0,16);if(Array.isArray(o.t)&&o.t.filter(good).length){TT=o.t.filter(good).slice(0,12);times();keep()}draw();try{await store('/settings',{...cfg});await flush();if(dirty.size)throw 0;if($('nk').value.trim()&&!J)$('jb').click();ls('mantra-moved','1');$('mv').hidden=true}catch(e){$('mm').textContent='没保存到，请再按一次。'}};
+/* 专属链接：次数跟着链接走，不跟着手机 */
+const adopt=async o=>{if(typeof o.k!=='string'||!window.LINK||!await LINK.check(o.k).catch(()=>false))return false;if(Array.isArray(o.t)&&o.t.filter(good).length)ls('mantra-times',JSON.stringify(o.t.filter(good).slice(0,12)));ls('mantra-key',o.k);location.replace(LINK.url(o.k));location.reload();return true};
+const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
+const copy=async(t,e)=>{try{await navigator.clipboard.writeText(t);e.textContent='已复制。请只发给本人，不要发到群里。'}catch(x){e.textContent=t}};
+function lkshow(){const L=window.LINK,ok=mode==='cloud'&&L;$('lk').hidden=!ok;$('who').hidden=!(ok&&L.temp&&J);if(!ok)return;$('who').firstElementChild.textContent='你现在打开的是「'+J+'」的专属链接，记的是他的次数。';if(L.bad&&!$('loc').textContent){$('loc').hidden=false;$('loc').textContent='这条专属链接不完整。请回到 WhatsApp，点完整的那条链接。'}
+ const has=!!L.key;$('lk').classList.toggle('go',!has&&!!J);$('lm').hidden=has;$('lw').hidden=$('lp1').hidden=!has;
+ $('lt1').textContent=has?'每天点这条链接，就能接着念。换手机也不会不见。请把它发给自己，在 WhatsApp 置顶。':J?'建立后，每天点链接就能接着念。不用下载，不用密码，换手机也不会不见。':'先在上面写上名字，再建立专属链接。';
+ if(has)$('lw').href=wa('我的金刚萨埵念咒链接（只给我自己用，请置顶）\n'+L.url(L.key))}
+$('who').lastElementChild.onclick=()=>{history.replaceState(null,'',location.pathname);location.reload()};
+$('lm').onclick=async()=>{if(!J){$('ls1').textContent='先写上名字。';$('nk').focus();return}$('lm').disabled=true;$('ls1').textContent='建立中…';try{await flush();if(dirty.size)throw 0;const was=me,k=await LINK.make(mine(),M,cfg);ls('mantra-key',k);await bdb.doc('board/'+was).delete().catch(()=>{});location.replace(LINK.url(k));location.reload()}catch(e){$('ls1').textContent='没建立到，请再按一次。';$('lm').disabled=false}};
+$('lp1').onclick=()=>copy(LINK.url(LINK.key),$('ls1'));
+$('eb').onclick=async()=>{const n=$('en').value.trim();if(!n){$('es').textContent='先写上他的名字。';$('en').focus();return}if(!R||R.some(x=>same(x.n)===same(n))){$('es').textContent=R?'「'+n+'」已经在榜上了。请他自己打开网页建立，或换一个名字。':'排行榜还在读取，请稍等再按。';return}
+ $('eb').disabled=true;$('es').textContent='建立中…';try{const k=await LINK.make({n,S:0,L:0,st:0,d:today(),v:0,ok:false},{},null),u=LINK.url(k);$('ew').href=wa(n+'，这是你的专属念咒链接。每天点开就可以念，次数会一直接下去。请置顶这条信息，不要转发给别人。\n'+u);$('ew').hidden=$('ec').hidden=false;$('ec').onclick=()=>copy(u,$('es'));$('es').textContent='「'+n+'」的链接建立好了。请现在就发给他，离开这页就看不到了。';$('en').value=''}catch(e){$('es').textContent='没建立到，请再按一次。'}$('eb').disabled=false};
+addEventListener('hashchange',()=>{if(/k=/.test(location.hash))location.reload()});
 const nap=t=>new Promise(r=>setTimeout(r,t));
 const cap=x=>Number.isFinite(+x)?Math.max(0,Math.floor(+x)):0;
 const hid=n=>'m-'+[...new TextEncoder().encode(n)].map(x=>x.toString(16).padStart(2,'0')).join('');let own=false,arm='';
@@ -227,7 +245,7 @@ const mineName=o=>{if(typeof o.n==='string'&&same(o.n))ls('mantra-mine',same(o.n
 /* 合并两个账号：旧账号 from 在 day 那天念的 add 次，算进新账号 to。本人下次打开时写进自己的记录；在那之前先在榜上加给大家看 */
 const JOIN=[{to:'IGZESIUkP0fqWqFzqQmjtIeNffs2',from:'20Ma94w5D6Ur7nf88vsM08urmK22',day:'2026-12-28',add:28,at:56}];
 const joinMe=()=>{for(const j of JOIN)if(j.to===me){const v=get(j.day);if(v[0]<j.add)put(j.day,[v[0]+j.add,v[1]])}};
-function bshow(){const loc=mode==='local';$('jb').textContent=J?'更新名字':'写上名字，一起精进';$('jl').hidden=!J;$('ow').hidden=!own;if(!R&&!loc)return;
+function bshow(){lkshow();const loc=mode==='local';$('jb').textContent=J?'更新名字':'写上名字，一起精进';$('jl').hidden=!J;$('ow').hidden=!own;if(!R&&!loc)return;
  const L=(R||[]).filter(x=>!(loc&&J&&x.id===hid(J))&&!JOIN.some(j=>j.from===x.id)).map(x=>{const j=JOIN.find(j=>j.to===x.id&&x.S===j.at);return j?{...x,S:x.S+j.add}:x});if(loc&&J)L.push({id:'me',...mine()});
  L.sort((a,b)=>cap(b.S)-cap(a.S));{const seen=new Map();for(let i=0;i<L.length;i++){const k=same(L[i].n),p=seen.get(k);if(p===undefined)seen.set(k,i);else{if(L[i].id===me)L[p]={...L[p],id:me};L.splice(i--,1)}}}
  $('bs').textContent=loc?(!J?'现在连不上云端，次数先存在这台手机。':'现在连不上云端，次数先存在这台手机，下次连上会自动上榜。')+'':L.length?L.length+' 人一起精进，今天圆满 '+L.filter(x=>x.d===today()&&x.ok===true).length+' 人。排名看短咒。打开这页的人都看得到这个榜。':'还没有人加入，你来做第一个。';
@@ -259,14 +277,14 @@ async function boot(){
  if(!d||!id||can===false){clearTimeout(slow);if(known&&can!==false){stat('连不上云端，请稍后重开');return}goLocal();return}
  db=d;root='data/users/'+id;const C=db.collection(root+'/lists/months'),A=db.doc(root+'/settings');let hasC=false;
  for(;;){try{const [q,s]=await Promise.all([C.get(),A.get()]);if(!q.metadata?.fromCache&&!s.metadata?.fromCache){take(q);hasC=s.exists;setc(s);break}}catch(e){stat('读取失败，重试中')}await nap(2000)}
- clearTimeout(slow);mode='cloud';ready=true;stat('已同步');joinMe();draw();bshow();lift();fresh();wake();
- const o=unpack(ls(LS));if(o){try{for(const m of merge(o))dirty.add(m);if(!hasC){useCfg(o.cfg);await store('/settings',{...cfg})}await flush();if(mode==='cloud'&&!dirty.size)ls(LS,null)}catch(e){}draw()}
+ clearTimeout(slow);mode='cloud';ready=true;stat('已同步');joinMe();bell();draw();bshow();lift();fresh();wake();
+ const o=window.LINK?.temp?null:unpack(ls(LS));if(o){try{for(const m of merge(o))dirty.add(m);if(!hasC){useCfg(o.cfg);await store('/settings',{...cfg})}await flush();if(mode==='cloud'&&!dirty.size)ls(LS,null)}catch(e){}draw()}
  if(mode!=='cloud')return;
  C.onSnapshot(q=>{if(mode==='cloud'&&!q.metadata?.fromCache){take(q);draw()}},()=>stat('同步中断，请重开'));
  A.onSnapshot(s=>{if(mode==='cloud'&&!s.metadata?.fromCache){setc(s);draw()}},()=>{});
 }
 $('bc').onclick=async()=>{const t=pack();try{await navigator.clipboard.writeText(t);$('bm').textContent='已复制。贴到 WhatsApp 发给自己，或存进备忘录。'}catch(e){$('bk').value=t;$('bk').select();$('bm').textContent='请手动复制框里的文字。'}};
-$('br').onclick=async()=>{const o=unpack($('bk').value.trim());if(!o){$('bm').textContent='这不是完整的备份码，请重新复制。';return}
+$('br').onclick=async()=>{const o=unpack($('bk').value.trim());if(!o){$('bm').textContent='这不是完整的备份码，请重新复制。';return}if(!LINK?.key&&await adopt(o))return;
  mineName(o);for(const m of merge(o))dirty.add(m);useCfg(o.cfg);draw();try{await store('/settings',{...cfg});await flush();$('bm').textContent=dirty.size?'还没保存到，会自动重试。':'已恢复。同一天有两份记录时，保留较多的那份。';if(!dirty.size)$('bk').value=''}catch(e){$('bm').textContent='没保存到，请再按一次。'}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else draw()});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...(edited?Object.fromEntries(Object.keys(F).map(i=>[i,$(i).value])):{})}));
@@ -274,4 +292,4 @@ form();draw();const start=d=>{if(d&&'fs' in d){edited=true;$('set').open=true;fo
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 boot();
 }
-</script><script src="lang.js?v=5"></script></body></html>
+</script><script src="lang.js?v=6"></script></body></html>
