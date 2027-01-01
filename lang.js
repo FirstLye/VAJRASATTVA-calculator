@@ -29,7 +29,7 @@ const P = [
 [/^十万遍加行，还剩 ([\d,]+) 遍。.*$/, m => 'Goal 100,000, ' + m[1] + ' left. Recite at least one every day without a break.'],
 [/^短咒 ([\d,]+)$/, m => 'Short ' + m[1]], [/^长咒 ([\d,–]+)$/, m => 'Long ' + m[1]], [/^(今天圆满|今天 [\d,]+ 次|今天还没报告) · (.+)$/, m => tr(m[1]) + ' · ' + tr(m[2])],
 [/^(.+) · 今天圆满$/, m => tr(m[1]) + ' · done today'], [/^(.+) · 还差 ([\d,]+) 次$/, m => tr(m[1]) + ' · ' + m[2] + ' to go'], [/^(.+) · ([\d,]+) 次圆满$/, m => tr(m[1]) + ' · ' + m[2] + ' done'],
-[/^记满 ([\d,]+) 次$/, m => 'Fill to ' + m[1]],
+[/^已念 ([\d,]+) [次遍] \+\d+$/, m => 'Recited ' + m[1] + ' +' + m[1]], [/^撤回刚才的 ([\d,]+) [次遍]$/, m => 'Undo last ' + m[1]],
 [/^目标 ([\d,]+)，还剩 ([\d,]+)。每天 ([\d,]+) 次，约 (\d+) 年 (\d+) 月圆满。$/, m => `Goal ${m[1]}, ${m[2]} left. At ${m[3]} a day, you finish around ${MON[m[5] - 1]} ${m[4]}.`],
 [/^([\d,]+) 次已圆满。$/, m => m[1] + ' complete.'], [/^你的 ([\d,]+) 次还没上榜。.*$/, m => `Your ${m[1]} mantras are not on the board yet. Add your name below to include them.`],
 [/^下一张「(.+)」：([\d,]+) 次，还差 ([\d,]+) 次。$/, m => `Next: ${tr(m[1])} at ${m[2]}, ${m[3]} to go.`],

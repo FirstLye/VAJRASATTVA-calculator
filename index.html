@@ -37,7 +37,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .lh{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:18px}#lc{font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
 #lt{display:block;margin:10px 0 12px;font-size:clamp(15px,4.25vw,18px);line-height:1.5;font-weight:500}
 .lf{display:block;text-align:center;border-radius:10px;padding:11px;background:var(--acc);color:var(--on);font-weight:700}
-#long.done{box-shadow:inset 0 0 0 3px var(--acc)}#lu{width:100%;margin-top:10px}#fill,#undo,#tap{touch-action:manipulation}
+#long.done{box-shadow:inset 0 0 0 3px var(--acc)}#long+.row{margin-top:10px}#fill,#undo,#l3,#lu,#tap{touch-action:manipulation}
 </style>
 <div id="lg" class="nt" role="group" aria-label="语言 Language"><button data-lang="zh" aria-pressed="true">华语</button><button data-lang="en" aria-pressed="false">English</button></div>
 <h1 id="wl">欢迎来到金刚萨埵共修</h1><p class="soft" id="ws">以四种对治力净除罪障</p>
@@ -50,10 +50,10 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 <details id="how" class="gd"><summary>念之前，先看四种对治力</summary><ol><li><b>依止力</b><p>皈依三宝，发菩提心。想着自己是为了一切有情众生而修。</p></li><li><b>追悔力</b><p>回想自己造过的恶业，生起强烈的追悔心，想要立即净除。</p></li><li><b>对治力</b><p>观想头顶上方莲花月轮座上，安住着身色洁白的金刚萨埵，右手于心间持金刚杵，左手持铃置于左大腿上。持咒时，白色甘露从金刚萨埵流下，净除一切罪障。</p></li><li><b>遮止力</b><p>能断除的恶行，誓愿永不再犯。还难断除的，誓愿一天、一小时，乃至几秒钟之内不再造作。</p></li></ol><p><b>念完后</b></p><p>深信罪障已得净除，金刚萨埵化为光明融入自身，再把功德回向给一切有情。</p><p class="soft">摘要自《金刚萨埵简修法》，梭巴仁波切传授，大同文教翻译小组中译。完整修法请看原文，并依上师指导。</p></details>
 <div id="ring"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><button id="tap" disabled aria-label="短咒加一次"><b id="n">0</b><span id="sub">短咒 · 念一次点一下</span></button></div>
 <p id="sm" class="nt">OM BENZA SATTO HUM</p><p class="soft" style="text-align:center">也可以念 OM VAJRASATTVA HUM</p>
-<div class="row"><button id="fill" disabled>一次记满</button><button id="undo" disabled>短咒退回一次</button></div>
+<div class="row"><button id="fill" disabled>已念 28 次 +28</button><button id="undo" disabled>短咒退回一次</button></div>
 <div id="py" role="group" aria-label="长咒读音"><button data-py="0" aria-pressed="true">罗马音</button><button data-py="1" aria-pressed="false">汉语拼音</button></div>
 <button id="long" disabled><span class="lh"><span id="ln">百字明咒</span><b id="lc"></b></span><span id="lt" class="nt"><span id="la">OM VAJRASATTVA SAMAYA MANUPALAYA<br>VAJRASATTVA TVENOPATISHTHA<br>DRIDHO ME BHAVA<br>SUTOKHYO ME BHAVA<br>SUPOKHYO ME BHAVA<br>ANURAKTO ME BHAVA<br>SARVA SIDDHI ME PRAYACCHA<br>SARVA KARMA SU CHAME<br>CHITTAM SHRIYAM KURU HUM<br>HA HA HA HA HO<br>BHAGAVAN SARVA TATHAGATA<br>VAJRA MAME MUNCHA<br>VAJRA BHAVA MAHA SAMAYA SATTVA<br>AH HUM PHAT</span><span id="lp" hidden>Weng ban za sa duo sa ma ya ma nu ba la ya<br>Ban za sa duo die nuo ba di cha<br>Zhi duo mei ba wa<br>Su duo ka you mei ba wa<br>Su bo ka you mei ba wa<br>A nu re duo mei ba wa<br>Sa er wa xi di mei zha ya cha<br>Sa er wa ga ma su za mei<br>Ji dang xi li yang gu lu hong<br>Ha ha ha ha huo<br>Ba ga wan sa er wa da ta ga da<br>Ban za ma mei men za<br>Ban za ba wa ma ha sa ma ya sa duo a hong pei</span></span><span class="lf">念完一遍，点一下 +1</span></button>
-<button id="lu" disabled>长咒退回一遍</button>
+<div class="row"><button id="l3" disabled>已念 3 遍 +3</button><button id="lu" disabled>长咒退回一遍</button></div>
 <section style="margin-top:26px"><h2>共修排行榜</h2><p class="soft" id="bs">读取中…</p>
 <div id="jn"><p id="jw" hidden></p><label>我的名字<input id="nk" maxlength="16" autocomplete="off" placeholder="例如：明"></label><button id="jb" class="pri" style="width:100%" disabled>写上名字，一起精进</button><button id="jl" style="width:100%;margin-top:8px" hidden>退出排行榜</button><p id="jm" class="soft" role="alert" style="margin-top:8px;color:var(--acc)"></p></div>
 <div id="brd"></div>
@@ -158,8 +158,8 @@ function draw(){
  $('n').textContent=v[0];$('sub').textContent=full(v)?cfg.s+' · 今天圆满':cfg.s+' · 还差 '+(g-v[0])+' 次';if(sel&&v[0]>=g)$('sub').textContent=cfg.s+' · '+g+' 次圆满';
  const R=N>60?1.9:N>36?3.6:6;$('ring').firstElementChild.innerHTML=Array.from({length:N},(_,i)=>{const a=i/N*2*Math.PI-Math.PI/2;return `<circle cx="${100+88*Math.cos(a)}" cy="${100+88*Math.sin(a)}" r="${R}" class="${i<Math.floor(r/g*N+1e-9)?'on':''}"/>`}).join('');
  $('ln').textContent=cfg.l;$('lc').textContent=v[1]+' / '+cfg.e;$('long').classList.toggle('done',v[1]>=cfg.e);
- $('fill').textContent='记满 '+g+' 次';$('back').hidden=!sel;
- for(const i of['tap','long','save','bc','br','rp','jb','cy'])$(i).disabled=!ready;$('fill').disabled=!ready||v[0]>=g;$('undo').disabled=!ready||!v[0];$('lu').disabled=!ready||!v[1];
+ $('fill').textContent='已念 '+g+' 次 +'+g;{const z=last&&last.k===k?last:null;$('undo').textContent=z&&!z.i?'撤回刚才的 '+z.n+' 次':'短咒退回一次';$('lu').textContent=z&&z.i?'撤回刚才的 '+z.n+' 遍':'长咒退回一遍'}$('back').hidden=!sel;
+ for(const i of['tap','long','save','bc','br','rp','jb','cy'])$(i).disabled=!ready;$('fill').disabled=$('l3').disabled=!ready;$('undo').disabled=!ready||!v[0];$('lu').disabled=!ready||!v[1];
  const {S,L,D,best,at}=sum();
  const left=Math.max(0,cfg.t-S);$('tot').textContent=fmt(S);$('pct').style.width=Math.min(100,S/cfg.t*100)+'%';
  const need=Math.ceil(left/g),fin=new Date();fin.setDate(fin.getDate()+need);
@@ -174,11 +174,14 @@ function draw(){
  $('cal').innerHTML=[...'一二三四五六日'].map(x=>`<span class="soft">${x}</span>`).join('')+'<i></i>'.repeat(pad)+Array.from({length:cnt},(_,i)=>{const q=view+'-'+p2(i+1),x=get(q);return `<button data-k="${q}" ${!ready||q>today()?'disabled':''} class="${full(x)?'full':x[0]||x[1]?'part':''} ${q===k?'sel':''}" aria-label="${vm}月${i+1}日，短咒${+x[0]}次，长咒${+x[1]}次">${i+1}</button>`}).join('');
 }
 function form(){for(const i in F)$(i).value=cfg[F[i]]}
-const act=(a,b)=>{const k=cur(),v=get(k);const o=sum(),w=full(v);put(k,[v[0]+a,v[1]+b]);cheer(o,sum(),w,k)};
+/* 一键记上：在别处念完，回来一次加上；按错可以整笔撤回。两次之间隔一秒，避免连点两下 */
+let last=null,lastT=0;
+const bulk=(i,n)=>{if(Date.now()-lastT<1000)return;lastT=Date.now();last={k:cur(),i,n};act(i?0:n,i?n:0,1)};
+const act=(a,b,q)=>{if(!q)last=null;const k=cur(),v=get(k);const o=sum(),w=full(v);put(k,[v[0]+a,v[1]+b]);cheer(o,sum(),w,k)};
 const spell=p=>{$('la').hidden=p;$('lp').hidden=!p;document.querySelectorAll('[data-py]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.py==='1')===p))};document.querySelectorAll('[data-py]').forEach(b=>b.onclick=()=>{ls('mantra-py',b.dataset.py);spell(b.dataset.py==='1')});spell(ls('mantra-py')==='1');
 $('dc').onclick=()=>$('cd').close();$('mil').onclick=e=>{const b=e.target.closest('[data-i]');if(b){const x=MS[b.dataset.i],a=sum().at[x[0]];card(+b.dataset.i,x[1]+' · '+fmt(x[0])+' 次',x[2],a||'')}};
-$('tap').onclick=()=>act(1,0);$('long').onclick=()=>act(0,1);$('fill').onclick=()=>act(cfg.d-get(cur())[0],0);
-const less=i=>{const k=cur(),v=[...get(k)];if(v[i]>0){v[i]--;put(k,v)}};$('undo').onclick=()=>less(0);$('lu').onclick=()=>less(1);
+$('tap').onclick=()=>act(1,0);$('long').onclick=()=>act(0,1);$('fill').onclick=()=>bulk(0,cfg.d);$('l3').onclick=()=>bulk(1,3);
+const less=i=>{const k=cur(),v=[...get(k)];if(v[i]>0){const n=last&&last.k===k&&last.i===i?last.n:1;last=null;v[i]=Math.max(0,v[i]-n);put(k,v)}};$('undo').onclick=()=>less(0);$('lu').onclick=()=>less(1);
 $('back').onclick=()=>{sel=null;view=today().slice(0,7);draw()};
 $('cal').onclick=e=>{const k=e.target.dataset?.k;if(!k)return;sel=k===today()?null:k;draw();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const mv=n=>{const [y,m]=view.split('-').map(Number);view=key(new Date(y,m-1+n,1)).slice(0,7);draw()};$('pm').onclick=()=>mv(-1);$('nm').onclick=()=>mv(1);
@@ -271,4 +274,4 @@ form();draw();const start=d=>{if(d&&'fs' in d){edited=true;$('set').open=true;fo
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 boot();
 }
-</script><script src="lang.js?v=4"></script></body></html>
+</script><script src="lang.js?v=5"></script></body></html>
