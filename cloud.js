@@ -27,7 +27,7 @@ const boot = (async () => {
       get: () => r.get().then(all),
       onSnapshot(f, err) { const h = s => f(all(s)); r.on('value', h, err); return () => r.off('value', h) } } }
   };
-  return { db, user: { id: async () => who, can: async () => true, isOwner: async () => false }, row: base.child('push/' + user.uid) };
+  return { db, user: { id: async () => who, can: async () => true, isOwner: async () => false }, row: base.child('push/' + user.uid), teach: base.child('teach') };
 })();
 /* 推送通知：把这台手机的通知地址和时间存进数据库，由定时程序发送 */
 if ('serviceWorker' in navigator && 'PushManager' in window) {
