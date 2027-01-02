@@ -7,14 +7,15 @@ main{max-width:620px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 18
 .en{color:var(--soft);font-size:15px}label{display:block;margin-top:18px;font-weight:700}label .en{font-weight:400}
 input,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;color:var(--ink);background:var(--card);border:1px solid #47507a;border-radius:12px}textarea{min-height:230px;resize:vertical}
 button{font:inherit;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--off);color:var(--ink);margin-top:12px;padding:8px 14px}button:disabled{opacity:.5}.pri{background:var(--acc);color:var(--on);font-weight:700}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}#msg{margin-top:12px;color:var(--acc);min-height:1.6em}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}#kd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}#kd button{margin:0;font-weight:700}#kd [aria-pressed=true]{background:var(--acc);color:var(--on)}.tag{display:inline-block;color:var(--acc);font-size:15px;font-weight:700}#msg{margin-top:12px;color:var(--acc);min-height:1.6em}
 article{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px}article .b{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}article .r{display:grid;grid-template-columns:1fr 1fr;gap:10px}a{color:var(--acc)}
 </style></head><body><main>
-<h1>Teachings</h1><p class="en">Write here and the students will see it on the practice page. Your newest teaching becomes the Quote of the day at the top.</p>
+<h1>Write to the students</h1><p class="en">First choose where your words will appear, then write and publish.</p>
 <p id="bad" style="margin-top:20px" hidden>This link is incomplete. Please open the full link.</p>
 <form id="f" hidden>
+<div id="kd" role="group" aria-label="Where it appears"><button type="button" data-k="Q" aria-pressed="true">Quote of the Day</button><button type="button" data-k="T" aria-pressed="false">Teaching</button></div>
 <label>Title<input id="t" maxlength="80" required autocomplete="off"></label>
-<label>Teaching<textarea id="b" maxlength="8000" required></textarea></label>
+<label><span id="bl">Quote</span><textarea id="b" maxlength="8000" required></textarea></label>
 <button class="pri" id="go">Publish</button><button type="button" id="no" hidden>Cancel</button>
 </form><p id="msg" role="status">Loading…</p>
 <section id="s" hidden><h2>Published</h2><div id="l"></div></section>
@@ -33,15 +34,16 @@ const u=await new Promise((ok,no)=>{const un=a.onAuthStateChanged(u=>{if(u){setT
 await base.child('town/'+u.uid).set(key)}catch(e){if(/permission/i.test((e.code||'')+e.message)){ls('teach-key',null);return bad()}return say('No connection, please reopen.')}
 ls('teach-key',key);$('f').hidden=$('s').hidden=false;say('');
 $('t').value=ls('teach-t')||'';$('b').value=ls('teach-b')||'';
+let kind='Q';const pick=k=>{kind=k;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));$('bl').textContent=k==='T'?'Teaching':'Quote';$('b').style.minHeight=k==='T'?'':'120px'};document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>pick(b.dataset.k));pick('Q');const isT=x=>x.id[0]==='T';
 const keep=()=>{if(!edit){ls('teach-t',$('t').value);ls('teach-b',$('b').value)}};$('t').oninput=$('b').oninput=keep;
 const reset=()=>{edit=null;$('t').value=ls('teach-t')||'';$('b').value=ls('teach-b')||'';$('go').textContent='Publish';$('no').hidden=true};
 $('no').onclick=()=>{reset();say('')};
-$('f').onsubmit=async e=>{e.preventDefault();const t=$('t').value.trim(),b=$('b').value.trim();if(!t||!b)return say('Please write a title and the teaching.');$('go').disabled=true;say('Publishing…');
-try{const now=Date.now(),id=edit?edit.id:now.toString(36)+Math.random().toString(36).slice(2,8);await base.child('teach/'+id).set({t,b,c:edit?edit.c:now});const was=edit;if(!was){ls('teach-t',null);ls('teach-b',null)}reset();say(was?'Updated.':'Published. The students can see it now.')}catch(x){say('Not published. Your text is still here, please tap Publish again.')}$('go').disabled=false};
+$('f').onsubmit=async e=>{e.preventDefault();const t=$('t').value.trim(),b=$('b').value.trim();if(!t||!b)return say('Please write a title and the words.');$('go').disabled=true;say('Publishing…');
+try{const now=Date.now(),id=edit&&isT(edit)===(kind==='T')?edit.id:(kind==='T'?'T':'')+now.toString(36)+Math.random().toString(36).slice(2,8);await base.child('teach/'+id).set({t,b,c:edit?edit.c:now});if(edit&&edit.id!==id)await base.child('teach/'+edit.id).remove();const was=edit;if(!was){ls('teach-t',null);ls('teach-b',null)}reset();say(was?'Updated.':'Published. The students can see it now.')}catch(x){say('Not published. Your text is still here, please tap Publish again.')}$('go').disabled=false};
 base.child('teach').on('value',s=>{rows=[];s.forEach(c=>{rows.push({id:c.key,...c.val()})});rows.sort((a,b)=>b.c-a.c);
 $('l').replaceChildren(...rows.map(x=>{const e=document.createElement('article'),add=(p,g,t,c)=>{const n=document.createElement(g);n.textContent=t;if(c)n.className=c;p.append(n);return n};
-add(e,'h3',x.t);add(e,'p',new Date(x.c).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),'en');add(e,'p',x.b,'b');const r=add(e,'div','','r');
-add(r,'button','Edit').onclick=()=>{edit=x;$('t').value=x.t;$('b').value=x.b;$('go').textContent='Save';$('no').hidden=false;say('');scrollTo(0,0);$('t').focus()};
+add(e,'span',isT(x)?'Teaching':'Quote of the Day','tag');add(e,'h3',x.t);add(e,'p',new Date(x.c).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),'en');add(e,'p',x.b,'b');const r=add(e,'div','','r');
+add(r,'button','Edit').onclick=()=>{edit=x;pick(isT(x)?'T':'Q');$('t').value=x.t;$('b').value=x.b;$('go').textContent='Save';$('no').hidden=false;say('');scrollTo(0,0);$('t').focus()};
 const d=add(r,'button','Delete');let arm=false;d.onclick=async()=>{if(!arm){arm=true;d.textContent='Delete? Tap again';setTimeout(()=>{arm=false;d.textContent='Delete'},4000);return}try{await base.child('teach/'+x.id).remove();if(edit&&edit.id===x.id)reset();say('Deleted.')}catch(y){say('Not deleted, try again.')}};return e}));
 if(!rows.length)$('l').textContent='None yet.'},()=>say('Could not load, please reopen.'));
 })();
