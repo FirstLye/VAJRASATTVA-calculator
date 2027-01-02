@@ -17,10 +17,16 @@ button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(
 .pri{background:var(--acc);color:var(--on);font-weight:700}.soft{color:var(--soft);font-size:14px}
 section{margin-top:34px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="v0" viewBox="0 0 640 845"><image href="thangka.jpg" width="640" height="845"/></symbol><symbol id="v1" viewBox="0 0 640 845"><image href="statue.jpg" width="640" height="845"/></symbol><symbol id="v2" viewBox="0 0 640 845"><image href="master.jpg" width="640" height="845"/></symbol></svg><main>
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="v0" viewBox="0 0 640 845"><image href="thangka.jpg" width="640" height="845"/></symbol><symbol id="v1" viewBox="0 0 640 845"><image href="statue.jpg" width="640" height="845"/></symbol><symbol id="v2" viewBox="0 0 640 845"><image href="master.jpg" width="640" height="845"/></symbol></svg><div id="hero"><img src="banner.jpg" width="1449" height="636" alt="Rinchen Jangsem Ling 珍宝觉心林"></div>
+<main>
 <style>
 #lg{display:flex;gap:4px;width:max-content;margin-left:auto;background:var(--card);border-radius:12px;padding:4px}#lg button{min-height:40px;padding:4px 14px;border-radius:9px;background:none;font-size:15px}#lg [aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:700}
-#wl{font-size:clamp(27px,7.6vw,34px);line-height:1.15;font-weight:900;margin:14px 0 6px;overflow-wrap:anywhere}#ws{font-size:16px;margin-bottom:20px}#day{font-size:18px;margin:0}
+#wl{font-size:clamp(27px,7.6vw,34px);line-height:1.15;font-weight:900;margin:14px 0 6px;overflow-wrap:anywhere}#hero{max-width:760px;margin:auto;line-height:0}#hero img{width:100%;height:auto;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+@media(min-width:780px){#hero img{-webkit-mask:linear-gradient(#000 74%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(#000 74%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}}
+#top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:2px}#top b{display:block;color:var(--acc);font-size:16px;line-height:1.35}#top a{display:inline-block;color:var(--soft);font-size:15px;padding:6px 0}#top #lg{flex:none}
+#qt{margin:14px 0 24px;padding:2px 0 2px 18px;border-left:3px solid var(--acc)}#qb{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:21px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}#qt figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;color:var(--soft);font-size:15px;margin-top:8px}#qm{min-height:40px;padding:0;background:none;color:var(--acc);text-decoration:underline;font-size:15px}
+@media(prefers-reduced-motion:no-preference){#qt.in{animation:qi .9s ease-out}@keyframes qi{from{opacity:0;transform:translateY(8px)}}}
+#ct{margin-bottom:28px}#ct .btn{margin-top:10px}#ct address{font-style:normal;margin:0 0 6px}#ct .way{margin-top:18px;padding:14px 16px;background:var(--card);border-radius:12px}#ct .way b{display:block;margin-bottom:4px}#ct .plain{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;border-radius:12px;background:var(--card);color:var(--ink,#fff);text-decoration:none;overflow-wrap:anywhere;text-align:center;padding:8px 12px}#day{font-size:18px;margin:0}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 #ring{position:relative;width:min(76vw,300px,44vh);min-width:220px;aspect-ratio:1;margin:12px auto 8px}
 #ring svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -42,8 +48,8 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .lf{display:block;text-align:center;border-radius:10px;padding:11px;background:var(--acc);color:var(--on);font-weight:700}
 #long.done{box-shadow:inset 0 0 0 3px var(--acc)}#long+.row{margin-top:10px}#fill,#undo,#l3,#lu,#tap{touch-action:manipulation}
 </style>
-<div id="lg" class="nt" role="group" aria-label="语言 Language"><button data-lang="zh" aria-pressed="true">华语</button><button data-lang="en" aria-pressed="false">English</button></div>
-<h1 id="wl">欢迎来到金刚萨埵共修</h1><p class="soft" id="ws">以四种对治力净除罪障</p>
+<div id="top"><div><b class="nt">Rinchen Jangsem Ling 珍宝觉心林</b><a href="#ct">联系我们</a></div><div id="lg" class="nt" role="group" aria-label="语言 Language"><button data-lang="zh" aria-pressed="true">华语</button><button data-lang="en" aria-pressed="false">English</button></div></div>
+<h1 id="wl">欢迎来到金刚萨埵共修</h1><figure id="qt"><blockquote id="qb">尽自己最大的努力，就是最好的修持。</blockquote><figcaption><span id="qc">格西天津梭巴法师</span><button id="qm" hidden>读全文</button></figcaption></figure>
 <header><h2 id="day">今天</h2><span class="soft" id="stat" role="status">读取中…</span></header>
 <div id="who" hidden><p></p><button>回到我自己的账号</button></div>
 <p id="loc" class="soft" style="background:var(--card);border-radius:12px;padding:10px 14px;margin-top:12px" hidden></p>
@@ -112,7 +118,10 @@ dialog{width:min(92vw,380px);border:0;border-radius:20px;background:var(--card);
 summary{min-height:44px;font-weight:700;font-size:18px;cursor:pointer}label{display:block;margin:12px 0;font-size:14px;color:var(--soft)}
 label input{display:block;width:100%;min-height:46px;margin-top:4px;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--off);border-radius:10px;padding:8px 12px}
 </style>
-<section><details id="set"><summary>设定</summary>
+<section><section id="ct"><h2>联系我们</h2><address class="nt"><b>Rinchen Jangsem Ling 珍宝觉心林</b><br>Bukit Emas, Triang Estate,<br>28300 Triang, Pahang, Malaysia</address>
+<a class="btn nt" href="https://wa.me/60122492550" target="_blank" rel="noopener">WhatsApp +60 12-249 2550</a><a class="btn nt" href="https://wa.me/601110866612" target="_blank" rel="noopener">WhatsApp +60 11-1086 6612</a><a class="plain nt" href="mailto:jangsemling@gmail.com">jangsemling@gmail.com</a><a class="plain" href="https://www.fpmt-rjl.org/contact-%E8%81%94%E7%B3%BB" target="_blank" rel="noopener">打开中心的联系网页</a>
+<div class="way"><b>开车去的路线</b><p>请不要直接导航到 Rinchen Jangsem Ling，会走到又窄又危险的后路。</p><p>先导航到「FIVESTAR PLANTATION」，到了以后，再导航到「RINCHEN JANGSEM LING」。</p></div></section>
+<details id="set"><summary>设定</summary>
 <label>短咒名称<input id="fs" maxlength="20"></label><label>长咒名称<input id="fl" maxlength="20"></label>
 <label>短咒每天次数<input id="fd" inputmode="numeric"></label><label>长咒每天次数<input id="fe" inputmode="numeric"></label>
 <label>短咒总目标<input id="ft" inputmode="numeric"></label><label>使用这页之前已念的短咒次数<input id="fb" inputmode="numeric"></label>
@@ -232,8 +241,11 @@ $('lp1').onclick=()=>copy(LINK.url(LINK.key),$('ls1'));
 $('eb').onclick=async()=>{const n=$('en').value.trim();if(!n){$('es').textContent='先写上他的名字。';$('en').focus();return}if(!R||R.some(x=>same(x.n)===same(n))){$('es').textContent=R?'「'+n+'」已经在榜上了。请他自己打开网页建立，或换一个名字。':'排行榜还在读取，请稍等再按。';return}
  $('eb').disabled=true;$('es').textContent='建立中…';try{const k=await LINK.make({n,S:0,L:0,st:0,d:today(),v:0,ok:false},{},null),u=LINK.url(k);$('ew').href=wa(n+'，这是你的专属念咒链接。每天点开就可以念，次数会一直接下去。请置顶这条信息，不要转发给别人。\n'+u);$('ew').hidden=$('ec').hidden=false;$('ec').onclick=()=>copy(u,$('es'));$('es').textContent='「'+n+'」的链接建立好了。请现在就发给他，离开这页就看不到了。';$('en').value=''}catch(e){$('es').textContent='没建立到，请再按一次。'}$('eb').disabled=false};
 /* 师父自己发布的开示，排在最前面；内容原样显示，不翻译 */
+let qk='';const quote=x=>{const k=x?x.c+x.t+x.b:'';if(k===qk)return;qk=k;const q=$('qb'),c=$('qc');q.className=c.className=x?'nt':'';q.textContent=x?x.b.trim():'尽自己最大的努力，就是最好的修持。';const w=x&&new Date(x.c);c.textContent=x?x.t+' · '+w.getFullYear()+'.'+p2(w.getMonth()+1)+'.'+p2(w.getDate()):'格西天津梭巴法师';$('qm').hidden=!x;$('qt').classList.remove('in');void $('qt').offsetWidth;$('qt').classList.add('in')};
+$('qm').onclick=()=>{$('dh').open=true;const d=$('dt').firstElementChild;if(d){d.open=true;d.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
 const teach=s=>{const A=[];s.forEach(c=>{const v=c.val();if(v&&v.t&&v.b)A.push(v)});A.sort((a,b)=>b.c-a.c);const top=A[0]?.c||0,N=()=>{$('dn').hidden=$('dh').open||top<=(+ls('mantra-seen')||0)};
  $('dt').replaceChildren(...A.map(x=>{const d=document.createElement('details'),m=document.createElement('summary'),p=document.createElement('p'),q=document.createElement('p'),w=new Date(x.c);d.className='nt';m.textContent=x.t;p.className='tb';for(const s of String(x.b).split(/(https?:\/\/[^\s<>"，。）】]+)/)){if(/^https?:\/\//.test(s)){const a=document.createElement('a');a.href=s;a.target='_blank';a.rel='noopener';a.textContent=s;p.append(a)}else p.append(s)}q.className='soft';q.textContent=w.getFullYear()+'.'+p2(w.getMonth()+1)+'.'+p2(w.getDate());d.append(m,p,q);return d}));
+ quote(A[0]);
  $('dh').ontoggle=()=>{if($('dh').open&&top)ls('mantra-seen',String(top));N()};if($('dh').open&&top)ls('mantra-seen',String(top));N()};
 window.claude?.use?.('teach').then(r=>r?.on('value',teach,()=>{})).catch(()=>{});
 addEventListener('hashchange',()=>{if(/k=/.test(location.hash))location.reload()});
@@ -299,4 +311,4 @@ form();draw();const start=d=>{if(d&&'fs' in d){edited=true;$('set').open=true;fo
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 boot();
 }
-</script><script src="lang.js?v=7"></script></body></html>
+</script><script src="lang.js?v=8"></script></body></html>
