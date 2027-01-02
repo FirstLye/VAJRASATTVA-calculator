@@ -7,14 +7,16 @@ main{max-width:620px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 18
 .en{color:var(--soft);font-size:15px}label{display:block;margin-top:18px;font-weight:700}label .en{font-weight:400}
 input,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;color:var(--ink);background:var(--card);border:1px solid #47507a;border-radius:12px}textarea{min-height:230px;resize:vertical}
 button{font:inherit;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--off);color:var(--ink);margin-top:12px;padding:8px 14px}button:disabled{opacity:.5}.pri{background:var(--acc);color:var(--on);font-weight:700}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}#msg{margin-top:12px;color:var(--acc);min-height:1.6em}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}#fi{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;padding:0;margin:0}#pv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#pv div{position:relative}#pv img,article img{display:block;width:100%;border-radius:12px;background:var(--off)}#pv button{min-height:44px;margin-top:6px;font-size:16px}article .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}#b{min-height:150px}#msg{margin-top:12px;color:var(--acc);min-height:1.6em}
 article{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px}article .b{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}article .r{display:grid;grid-template-columns:1fr 1fr;gap:10px}a{color:var(--acc)}
 </style></head><body><main>
 <h1>RJL Latest News</h1><p class="en">Write here and it appears under Latest News on the main page. 写在这里，就会出现在首页的「最新消息」。</p>
 <p id="bad" style="margin-top:20px" hidden>This link is incomplete. Please open the full link.</p>
 <form id="f" hidden>
 <label>Title 标题<input id="t" maxlength="80" required autocomplete="off"></label>
-<label>News 内容<textarea id="b" maxlength="8000" required></textarea></label>
+<label>News 内容<textarea id="b" maxlength="8000"></textarea></label>
+<label>Registration link 报名链接 <span class="en">(optional)</span><input id="lk" type="text" inputmode="url" maxlength="500" autocomplete="off" autocapitalize="off" placeholder="https://"></label>
+<label for="fi">Poster or photos 海报、照片 <span class="en">(optional, up to 4)</span></label><input id="fi" type="file" accept="image/*" multiple><button type="button" id="ad">Choose photos 选照片</button><div id="pv"></div>
 <button class="pri" id="go">Publish 发布</button><button type="button" id="no" hidden>Cancel</button>
 </form><p id="msg" role="status">Loading…</p>
 <section id="s" hidden><h2>Published</h2><div id="l"></div></section>
@@ -33,16 +35,24 @@ const u=await new Promise((ok,no)=>{const un=a.onAuthStateChanged(u=>{if(u){setT
 await base.child('desk/'+u.uid).set(key)}catch(e){if(/permission/i.test((e.code||'')+e.message)){ls('news-key',null);return bad()}return say('No connection, please reopen.')}
 ls('news-key',key);$('f').hidden=$('s').hidden=false;say('');
 $('t').value=ls('news-t')||'';$('b').value=ls('news-b')||'';
-const keep=()=>{if(!edit){ls('news-t',$('t').value);ls('news-b',$('b').value)}};$('t').oninput=$('b').oninput=keep;
-const reset=()=>{edit=null;$('t').value=ls('news-t')||'';$('b').value=ls('news-b')||'';$('go').textContent='Publish 发布';$('no').hidden=true};
+/* 照片先缩小再上传，手机打开才快 */
+let ph=[];const rid=()=>{const a=crypto.getRandomValues(new Uint8Array(12));return Date.now().toString(36)+[...a].map(x=>(x%36).toString(36)).join('')};
+const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onerror=()=>{URL.revokeObjectURL(u);no()};i.onload=()=>{let m=1500,q=.82,d='';for(let n=0;n<9;n++){const k=Math.min(1,m/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);if(d.length<420000)break;if(q>.6)q-=.1;else m*=.8}URL.revokeObjectURL(u);d.length<680000&&/^data:image\/jpeg/.test(d)?ok(d):no()};i.src=u});
+const load=async(e,id)=>{try{const s=(await base.child('newsimg/'+id).get()).val();if(/^data:image\/jpeg;base64,/.test(s||''))e.src=s}catch(x){}};
+const draw=()=>{$('pv').replaceChildren(...ph.map((p,n)=>{const d=document.createElement('div'),i=document.createElement('img'),b=document.createElement('button');i.alt='Photo '+(n+1);p.d?i.src=p.d:load(i,p.id);b.type='button';b.textContent='Remove 拿掉';b.onclick=()=>{ph.splice(n,1);draw()};d.append(i,b);return d}));$('ad').disabled=ph.length>=4};
+$('ad').onclick=()=>$('fi').click();$('fi').onchange=async()=>{const F=[...$('fi').files];$('fi').value='';say('Preparing photos…');let bad=0;for(const f of F){if(ph.length>=4)break;try{ph.push({id:rid(),d:await shrink(f),fresh:true})}catch(e){bad++}draw()}say(bad?'One or more photos could not be opened. Please try a JPG or a screenshot of it.':F.length&&ph.length>=4?'Photos ready. The limit is 4.':'Photos ready. Tap Publish when done.')};
+const link=()=>{let v=$('lk').value.trim();if(!v)return'';if(!/^https?:\/\//i.test(v))v='https://'+v;try{const u=new URL(v);return /\./.test(u.hostname)&&!/\s/.test(v)?v:null}catch(e){return null}};$('lk').value=ls('news-l')||'';
+const keep=()=>{if(!edit){ls('news-t',$('t').value);ls('news-b',$('b').value);ls('news-l',$('lk').value)}};$('t').oninput=$('b').oninput=$('lk').oninput=keep;
+const ids=x=>String(x.p||'').split(',').filter(Boolean);
+const reset=()=>{edit=null;$('t').value=ls('news-t')||'';$('b').value=ls('news-b')||'';$('lk').value=ls('news-l')||'';ph=[];draw();$('go').textContent='Publish 发布';$('no').hidden=true};
 $('no').onclick=()=>{reset();say('')};
-$('f').onsubmit=async e=>{e.preventDefault();const t=$('t').value.trim(),b=$('b').value.trim();if(!t||!b)return say('Please write a title and the news.');$('go').disabled=true;say('Publishing…');
-try{const now=Date.now(),id=edit?edit.id:now.toString(36)+Math.random().toString(36).slice(2,8);await base.child('news/'+id).set({t,b,c:edit?edit.c:now});const was=edit;if(!was){ls('news-t',null);ls('news-b',null)}reset();say(was?'Updated.':'Published. Everyone can see it now.')}catch(x){say('Not published. Your text is still here, please tap Publish again.')}$('go').disabled=false};
+$('f').onsubmit=async e=>{e.preventDefault();const t=$('t').value.trim(),b=$('b').value.trim();const l=link();if(!t)return say('Please write a title.');if(l===null)return say('Please check the registration link.');if(!b&&!l&&!ph.length)return say('Please add some words, a link or a photo.');$('go').disabled=true;say('Publishing…');
+try{const now=Date.now(),id=edit?edit.id:now.toString(36)+Math.random().toString(36).slice(2,8);for(const p of ph)if(p.fresh){say('Uploading photos…');await base.child('newsimg/'+p.id).set(p.d);p.fresh=false}await base.child('news/'+id).set({t,b,c:edit?edit.c:now,...(l?{l}:{}),...(ph.length?{p:ph.map(p=>p.id).join(',')}:{})});if(edit)for(const o of ids(edit))if(!ph.some(p=>p.id===o))base.child('newsimg/'+o).remove().catch(()=>{});const was=edit;if(!was){ls('news-t',null);ls('news-b',null);ls('news-l',null)}reset();say(was?'Updated.':'Published. Everyone can see it now.')}catch(x){say('Not published. Your text is still here, please tap Publish again.')}$('go').disabled=false};
 base.child('news').on('value',s=>{rows=[];s.forEach(c=>{rows.push({id:c.key,...c.val()})});rows.sort((a,b)=>b.c-a.c);
 $('l').replaceChildren(...rows.map(x=>{const e=document.createElement('article'),add=(p,g,t,c)=>{const n=document.createElement(g);n.textContent=t;if(c)n.className=c;p.append(n);return n};
-add(e,'h3',x.t);add(e,'p',new Date(x.c).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),'en');add(e,'p',x.b,'b');const r=add(e,'div','','r');
-add(r,'button','Edit').onclick=()=>{edit=x;$('t').value=x.t;$('b').value=x.b;$('go').textContent='Save';$('no').hidden=false;say('');scrollTo(0,0);$('t').focus()};
-const d=add(r,'button','Delete');let arm=false;d.onclick=async()=>{if(!arm){arm=true;d.textContent='Delete? Tap again';setTimeout(()=>{arm=false;d.textContent='Delete'},4000);return}try{await base.child('news/'+x.id).remove();if(edit&&edit.id===x.id)reset();say('Deleted.')}catch(y){say('Not deleted, try again.')}};return e}));
+add(e,'h3',x.t);add(e,'p',new Date(x.c).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),'en');if(ids(x).length){const g=add(e,'div','','g');for(const id of ids(x)){const m=document.createElement('img');m.alt='';load(m,id);g.append(m)}}if(x.b)add(e,'p',x.b,'b');if(x.l){const a=add(e,'a','Registration: '+x.l);a.href=x.l;a.target='_blank';a.rel='noopener';a.style.cssText='display:block;margin-top:8px;overflow-wrap:anywhere'}const r=add(e,'div','','r');
+add(r,'button','Edit').onclick=()=>{edit=x;$('t').value=x.t;$('b').value=x.b||'';$('lk').value=x.l||'';ph=ids(x).map(id=>({id}));draw();$('go').textContent='Save';$('no').hidden=false;say('');scrollTo(0,0);$('t').focus()};
+const d=add(r,'button','Delete');let arm=false;d.onclick=async()=>{if(!arm){arm=true;d.textContent='Delete? Tap again';setTimeout(()=>{arm=false;d.textContent='Delete'},4000);return}try{await base.child('news/'+x.id).remove();for(const o of ids(x))base.child('newsimg/'+o).remove().catch(()=>{});if(edit&&edit.id===x.id)reset();say('Deleted.')}catch(y){say('Not deleted, try again.')}};return e}));
 if(!rows.length)$('l').textContent='None yet.'},()=>say('Could not load, please reopen.'));
 })();
 </script></body></html>
