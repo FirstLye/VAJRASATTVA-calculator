@@ -5,7 +5,7 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('push', e => {
   let n = {};
   try { n = e.data.json().notification || {} } catch (x) {}
-  const title = n.title || '念咒功课时间到了', body = n.body || '百字明和短咒，念完记得打卡。';
+  const title = n.title || '念咒功课时间到了', body = n.body || '念完一遍，记得点一下。';
   e.waitUntil(Promise.allSettled([
     self.registration.showNotification(title, { body, icon: HOME + 'icon.png', badge: HOME + 'icon.png', tag: 'homework-' + Date.now() }),
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(all => all.forEach(c => c.postMessage({ homework: 1, title, body })))
