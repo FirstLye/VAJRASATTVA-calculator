@@ -259,7 +259,7 @@ const day=c=>{const w=new Date(c);return w.getFullYear()+'.'+p2(w.getMonth()+1)+
 const rich=(p,b)=>{for(const s of String(b).trim().split(/(https?:\/\/[^\s<>"，。）】]+)/)){if(/^https?:\/\//.test(s)){const a=document.createElement('a');a.href=s;a.target='_blank';a.rel='noopener';a.textContent=s;a.style.color='var(--acc)';p.append(a)}else p.append(s)}};
 /* 帖子按用户设定的语言显示；译文由后台每 5 分钟自动补上，没有译文或原文改过就先显示原文 */
 let TR={},sT=null,sN=null;const hashOf=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
-const loc=x=>{const l=self.LANG?.()==='en'?'en':'zh',q=TR[x.id],ok=q&&q.s===hashOf(x.t+'\n'+(x.b||'')),v=ok&&q[l];return v&&typeof v.t==='string'?{...x,t:v.t,b:String(v.b||''),o:x,w:false}:{...x,o:null,w:!ok}};
+const loc=x=>{if(x.zt||x.zb){const g=self.LANG?.()==='en',a=!g&&!x.zb&&x.b&&TR[x.id]?.zh;return{...x,t:g?x.t:x.zt||x.t,b:g?x.b:x.zb||(a&&a.b)||x.b,o:null,w:false}}const l=self.LANG?.()==='en'?'en':'zh',q=TR[x.id],ok=q&&q.s===hashOf(x.t+'\n'+(x.b||'')),v=ok&&q[l];return v&&typeof v.t==='string'?{...x,t:v.t,b:String(v.b||''),o:x,w:false}:{...x,o:null,w:!ok}};
 const orig=(x,T,B)=>{const b=document.createElement('button');b.className='og';b.type='button';let o=false;const f=()=>{const y=o?x.o:x;T.textContent=y.t;B.replaceChildren();rich(B,y.b||'');b.textContent=o?'看翻译':'自动翻译，看原文'};b.onclick=e=>{e.stopPropagation();o=!o;f()};b.textContent='自动翻译，看原文';return b};
 window.claude?.use?.('tr').then(r=>r?.on('value',s=>{TR=s.val()||{};redo()},()=>{})).catch(()=>{});
 const redo=()=>{if(sT)teach(sT);if(sN)news(sN);const x=$('nd').open&&NW.find(x=>x.id===shown);if(x)story(x)};let shown='';document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(redo)));
