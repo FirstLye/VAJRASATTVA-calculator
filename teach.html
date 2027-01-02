@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>师父开示 · 发布</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#02030a"><link rel="icon" href="icon.png">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Teachings</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#02030a"><link rel="icon" href="icon.png">
 <style>
 :root{color-scheme:dark;--bg:#02030a;--card:#10152b;--off:#2b3354;--acc:#f0c75e;--on:#1a1430;--ink:#f6f2e7;--soft:#b3b9d2}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 -apple-system,"PingFang SC","Noto Sans SC",sans-serif}
@@ -10,14 +10,14 @@ button{font:inherit;width:100%;min-height:54px;border:0;border-radius:12px;backg
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}#msg{margin-top:12px;color:var(--acc);min-height:1.6em}
 article{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px}article .b{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}article .r{display:grid;grid-template-columns:1fr 1fr;gap:10px}a{color:var(--acc)}
 </style></head><body><main>
-<h1>师父开示</h1><p class="en">Teachings · write here and the students will see it</p>
-<p id="bad" style="margin-top:20px" hidden>这条链接不完整，请点完整的链接。<br><span class="en">This link is incomplete. Please open the full link.</span></p>
+<h1>Teachings</h1><p class="en">Write here and the students will see it on the practice page.</p>
+<p id="bad" style="margin-top:20px" hidden>This link is incomplete. Please open the full link.</p>
 <form id="f" hidden>
-<label>标题 <span class="en">Title</span><input id="t" maxlength="80" required autocomplete="off"></label>
-<label>内容 <span class="en">Teaching</span><textarea id="b" maxlength="8000" required></textarea></label>
-<button class="pri" id="go">发布 · Publish</button><button type="button" id="no" hidden>取消修改 · Cancel</button>
-</form><p id="msg" role="status">读取中… Loading…</p>
-<section id="s" hidden><h2>已发布 <span class="en">Published</span></h2><div id="l"></div></section>
+<label>Title<input id="t" maxlength="80" required autocomplete="off"></label>
+<label>Teaching<textarea id="b" maxlength="8000" required></textarea></label>
+<button class="pri" id="go">Publish</button><button type="button" id="no" hidden>Cancel</button>
+</form><p id="msg" role="status">Loading…</p>
+<section id="s" hidden><h2>Published</h2><div id="l"></div></section>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="config.js?v=3"></script>
 <script>
@@ -30,19 +30,19 @@ const bad=()=>{$('bad').hidden=false;say('')};if(!key)return bad();
 let base,edit=null,rows=[];
 try{firebase.initializeApp(window.FIREBASE_CONFIG);const a=firebase.auth();base=firebase.database().ref('mantra');
 const u=await new Promise((ok,no)=>{const un=a.onAuthStateChanged(u=>{if(u){setTimeout(()=>un());ok(u)}else a.signInAnonymously().catch(no)},no)});
-await base.child('town/'+u.uid).set(key)}catch(e){if(/permission/i.test((e.code||'')+e.message)){ls('teach-key',null);return bad()}return say('连不上，请检查网络后重开。 No connection, please reopen.')}
+await base.child('town/'+u.uid).set(key)}catch(e){if(/permission/i.test((e.code||'')+e.message)){ls('teach-key',null);return bad()}return say('No connection, please reopen.')}
 ls('teach-key',key);$('f').hidden=$('s').hidden=false;say('');
 $('t').value=ls('teach-t')||'';$('b').value=ls('teach-b')||'';
 const keep=()=>{if(!edit){ls('teach-t',$('t').value);ls('teach-b',$('b').value)}};$('t').oninput=$('b').oninput=keep;
-const reset=()=>{edit=null;$('t').value=ls('teach-t')||'';$('b').value=ls('teach-b')||'';$('go').textContent='发布 · Publish';$('no').hidden=true};
+const reset=()=>{edit=null;$('t').value=ls('teach-t')||'';$('b').value=ls('teach-b')||'';$('go').textContent='Publish';$('no').hidden=true};
 $('no').onclick=()=>{reset();say('')};
-$('f').onsubmit=async e=>{e.preventDefault();const t=$('t').value.trim(),b=$('b').value.trim();if(!t||!b)return say('请写上标题和内容。 Please fill in both.');$('go').disabled=true;say('发布中… Publishing…');
-try{const now=Date.now(),id=edit?edit.id:now.toString(36)+Math.random().toString(36).slice(2,8);await base.child('teach/'+id).set({t,b,c:edit?edit.c:now});const was=edit;if(!was){ls('teach-t',null);ls('teach-b',null)}reset();say(was?'已改好。 Updated.':'已发布，佛友现在就看得到。 Published.')}catch(x){say('没发布到，请再按一次。内容还在。 Not published, tap again.')}$('go').disabled=false};
+$('f').onsubmit=async e=>{e.preventDefault();const t=$('t').value.trim(),b=$('b').value.trim();if(!t||!b)return say('Please write a title and the teaching.');$('go').disabled=true;say('Publishing…');
+try{const now=Date.now(),id=edit?edit.id:now.toString(36)+Math.random().toString(36).slice(2,8);await base.child('teach/'+id).set({t,b,c:edit?edit.c:now});const was=edit;if(!was){ls('teach-t',null);ls('teach-b',null)}reset();say(was?'Updated.':'Published. The students can see it now.')}catch(x){say('Not published. Your text is still here, please tap Publish again.')}$('go').disabled=false};
 base.child('teach').on('value',s=>{rows=[];s.forEach(c=>{rows.push({id:c.key,...c.val()})});rows.sort((a,b)=>b.c-a.c);
 $('l').replaceChildren(...rows.map(x=>{const e=document.createElement('article'),add=(p,g,t,c)=>{const n=document.createElement(g);n.textContent=t;if(c)n.className=c;p.append(n);return n};
 add(e,'h3',x.t);add(e,'p',new Date(x.c).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),'en');add(e,'p',x.b,'b');const r=add(e,'div','','r');
-add(r,'button','修改 · Edit').onclick=()=>{edit=x;$('t').value=x.t;$('b').value=x.b;$('go').textContent='保存修改 · Save';$('no').hidden=false;say('');scrollTo(0,0);$('t').focus()};
-const d=add(r,'button','删除 · Delete');let arm=false;d.onclick=async()=>{if(!arm){arm=true;d.textContent='确定删除？ Sure?';setTimeout(()=>{arm=false;d.textContent='删除 · Delete'},4000);return}try{await base.child('teach/'+x.id).remove();if(edit&&edit.id===x.id)reset();say('已删除。 Deleted.')}catch(y){say('没删除到，请再试。 Not deleted, try again.')}};return e}));
-if(!rows.length)$('l').textContent='还没有。 None yet.'},()=>say('读取失败，请重开。 Could not load, please reopen.'));
+add(r,'button','Edit').onclick=()=>{edit=x;$('t').value=x.t;$('b').value=x.b;$('go').textContent='Save';$('no').hidden=false;say('');scrollTo(0,0);$('t').focus()};
+const d=add(r,'button','Delete');let arm=false;d.onclick=async()=>{if(!arm){arm=true;d.textContent='Delete? Tap again';setTimeout(()=>{arm=false;d.textContent='Delete'},4000);return}try{await base.child('teach/'+x.id).remove();if(edit&&edit.id===x.id)reset();say('Deleted.')}catch(y){say('Not deleted, try again.')}};return e}));
+if(!rows.length)$('l').textContent='None yet.'},()=>say('Could not load, please reopen.'));
 })();
 </script></body></html>
